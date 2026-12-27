@@ -1,0 +1,3543 @@
+{
+  "model_path": "ibm-granite/granite-4.0-350m",
+  "eval_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/data/eval.jsonl",
+  "total": 247,
+  "elapsed_sec": 27.16,
+  "valid_schema_rate": 0.8866,
+  "tool_name_accuracy": 0.4615,
+  "exact_accuracy": 0.2915,
+  "false_positive_side_effect_count": 33,
+  "false_positive_side_effect_rate": 0.6735,
+  "non_action_total": 49,
+  "mean_tool_prob_all": 0.7472,
+  "mean_tool_prob_correct": 0.8397,
+  "omavoice_confidence_pass_rate": 0.1781,
+  "per_category": {
+    "adjust_audio": {
+      "total": 16,
+      "tool_acc": 0.3125,
+      "exact_acc": 0.0
+    },
+    "adjust_display": {
+      "total": 12,
+      "tool_acc": 0.8333,
+      "exact_acc": 0.3333
+    },
+    "desktop_action": {
+      "total": 40,
+      "tool_acc": 0.35,
+      "exact_acc": 0.25
+    },
+    "dictate_text": {
+      "total": 6,
+      "tool_acc": 0.8333,
+      "exact_acc": 0.5
+    },
+    "escalate_agent": {
+      "total": 15,
+      "tool_acc": 0.0,
+      "exact_acc": 0.0
+    },
+    "escalate_local": {
+      "total": 18,
+      "tool_acc": 0.0,
+      "exact_acc": 0.0
+    },
+    "media_control": {
+      "total": 12,
+      "tool_acc": 0.5833,
+      "exact_acc": 0.3333
+    },
+    "multiturn": {
+      "total": 4,
+      "tool_acc": 0.25,
+      "exact_acc": 0.25
+    },
+    "open_app": {
+      "total": 15,
+      "tool_acc": 1.0,
+      "exact_acc": 0.9333
+    },
+    "open_panel": {
+      "total": 33,
+      "tool_acc": 0.1818,
+      "exact_acc": 0.1818
+    },
+    "open_url": {
+      "total": 8,
+      "tool_acc": 0.875,
+      "exact_acc": 0.875
+    },
+    "quick_reply": {
+      "total": 8,
+      "tool_acc": 0.625,
+      "exact_acc": 0.625
+    },
+    "see_screen": {
+      "total": 6,
+      "tool_acc": 0.5,
+      "exact_acc": 0.5
+    },
+    "set_theme": {
+      "total": 14,
+      "tool_acc": 0.6429,
+      "exact_acc": 0.5
+    },
+    "set_theme_bg": {
+      "total": 3,
+      "tool_acc": 0.6667,
+      "exact_acc": 0.3333
+    },
+    "switch_workspace": {
+      "total": 4,
+      "tool_acc": 0.25,
+      "exact_acc": 0.25
+    },
+    "web_search": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 0.5
+    },
+    "window_action": {
+      "total": 25,
+      "tool_acc": 0.64,
+      "exact_acc": 0.08
+    }
+  },
+  "error_count": 175,
+  "errors": [
+    {
+      "category": "multiturn",
+      "user": "and how does that compare to full fine tuning",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no <tool_call> block in 'LoRA adapts low-rank weights.'"
+      },
+      "prob": 0.0,
+      "raw": "LoRA adapts low-rank weights."
+    },
+    {
+      "category": "media_control",
+      "user": "completely stop the music",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "stop"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 0
+        },
+        "error": null
+      },
+      "prob": 0.3587,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"set\", \"value\": 0}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "show me the desktop menu",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "menu"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "desktop"
+        },
+        "error": "schema error: open_panel.panel='desktop' not in ['audio', 'bluetooth', 'network', 'monitor', 'clipboard', 'emojis', 'menu', 'apps', 'weather', 'speedtest', 'power', 'agents', 'local-models', 'reminders']"
+      },
+      "prob": 0.6404,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"desktop\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "tell me something interesting about Saturn's rings",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "interesting facts about Saturn's rings",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.995,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"interesting facts about Saturn's rings\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "what is the difference between a process and a thread",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "A process is a lightweight process that runs in its own address space and can access the operating system's kernel. A thread is a lightweight process that runs in its own address space and shares the same kernel memory as the parent process."
+        },
+        "error": null
+      },
+      "prob": 0.8711,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"A process is a lightweight process that runs in its own address space and can access the operating system's kernel. A th"
+    },
+    {
+      "category": "window_action",
+      "user": "switch floating state",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "float"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9824,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"move_workspace\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "how does a heat pump work in freezing weather",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no <tool_call> block in '<tool_call>\\n{\"name\": \"dictate_text\", \"arguments\": \"{\\\\n  \\\\\"text\\\\\": \\\\\"A heat pump works by transferring heat from a higher'"
+      },
+      "prob": 0.0,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": \"{\\n  \\\"text\\\": \\\"A heat pump works by transferring heat from a higher temperature source to a lower temperature sink, using a ref"
+    },
+    {
+      "category": "escalate_local",
+      "user": "what does a kernel device tree describe on ARM",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "kernel device tree ARM",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.6016,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"kernel device tree ARM\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up screen settings",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "monitor"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenrecord",
+          "minutes": 5,
+          "label": "Screen Settings"
+        },
+        "error": null
+      },
+      "prob": 0.393,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"screenrecord\\\",\\n  \\\"minutes\\\": 5,\\n  \\\"label\\\": \\\"Screen Settings\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "jump focus left",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_left"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_left",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9925,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"focus_left\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "which day of the month is it",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "date"
+        }
+      },
+      "pred": {
+        "name": "get_current_day",
+        "arguments": {
+          "action": "get_current_day"
+        },
+        "error": "schema error: Unknown tool 'get_current_day'"
+      },
+      "prob": 0.1149,
+      "raw": "<tool_call>\n{\"name\": \"get_current_day\", \"arguments\": {\"action\": \"get_current_day\"}}\n</tool_call>"
+    },
+    {
+      "category": "set_theme_bg",
+      "user": "give me a fresh desktop wallpaper",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "next_background"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "fresh"
+        },
+        "error": null
+      },
+      "prob": 0.8792,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"fresh\"}}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "dress the desktop in flexoki",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "flexoki-light"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "desktop"
+        },
+        "error": null
+      },
+      "prob": 0.4494,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"desktop\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me pair my earbuds",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "bluetooth"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "earbuds"
+        },
+        "error": null
+      },
+      "prob": 0.8315,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"earbuds\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "hold the music for a sec",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status"
+        },
+        "error": null
+      },
+      "prob": 0.6969,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"status\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "dial the speaker volume to sixty percent",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 60
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 60
+        },
+        "error": null
+      },
+      "prob": 0.4769,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 60}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "what did I just copy earlier",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "I just copied earlier."
+        },
+        "error": null
+      },
+      "prob": 0.9815,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"I just copied earlier.\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my reminders",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "reminders"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what are my reminders?"
+        },
+        "error": null
+      },
+      "prob": 0.9717,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"what are my reminders?\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "give me the clock time",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "time"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "light"
+        },
+        "error": null
+      },
+      "prob": 0.3444,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"light\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "find which process is holding port 8088",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "process holding port 8088",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.7559,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"process holding port 8088\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "put power management back on balanced",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "power_balanced"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd",
+          "minutes": 5
+        },
+        "error": null
+      },
+      "prob": 0.9624,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"toggle_dnd\\\",\\n  \\\"minutes\\\": 5\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "escalate_agent",
+      "user": "check if there are new review comments on PR 36003",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "PR 36003 review comments GitHub",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.9978,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"PR 36003 review comments GitHub\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "relocate this active pane over to workspace eight",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 8
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 8
+        },
+        "error": "schema error: adjust_display.action='move_workspace' not in ['up', 'down', 'set', 'nightlight']"
+      },
+      "prob": 0.471,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": \"{\\n  \\\"action\\\": \\\"move_workspace\\\",\\n  \\\"workspace\\\": 8\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "escalate_local",
+      "user": "write a short poem about rain on a windowpane",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "Rain falls gently on a windowpane, a gentle whisper in the air. The window glows with a soft, soothing light. The rain dances across the glass, a gentle, rhythmic flow. The window reflects the sky's gentle, warm embrace."
+        },
+        "error": null
+      },
+      "prob": 0.9689,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"Rain falls gently on a windowpane, a gentle whisper in the air. The window glows with a soft, soothing light. The rain d"
+    },
+    {
+      "category": "web_search",
+      "user": "search public github for huggingface peft",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "huggingface peft",
+          "engine": "github"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "public github search huggingface",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.9886,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"public github search huggingface\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "multiturn",
+      "user": "still too loud bring it down more",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 50
+        },
+        "error": null
+      },
+      "prob": 0.4571,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"down\", \"value\": 50}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "write a friendly two sentence birthday message",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "Write a friendly two sentence birthday message"
+        },
+        "error": null
+      },
+      "prob": 0.5105,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"Write a friendly two sentence birthday message\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me adjust my monitor layout",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "monitor"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 10
+        },
+        "error": null
+      },
+      "prob": 0.9614,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 10}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "begin recording the display",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenrecord"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        },
+        "error": null
+      },
+      "prob": 0.4891,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": \"{\\n  \\\"action\\\": \\\"play_pause\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "set power profile to high performance",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "power_performance"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "high_performance"
+        },
+        "error": null
+      },
+      "prob": 0.7225,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"high_performance\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "tell me my remaining battery percentage",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "battery"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 50
+        },
+        "error": null
+      },
+      "prob": 0.9256,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": \"{\\n  \\\"action\\\": \\\"set\\\",\\n  \\\"value\\\": 50\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "web_search",
+      "user": "find youtube videos on synthesizer ambient jam",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthesizer ambient jam",
+          "engine": "youtube"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthesizer ambient jam YouTube",
+          "engine": "youtube"
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"synthesizer ambient jam YouTube\\\",\\n  \\\"engine\\\": \\\"youtube\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "dial the speaker volume to 35 percent",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 35
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 35
+        },
+        "error": null
+      },
+      "prob": 0.5641,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 35}}\n</tool_call>"
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field all unit tests are green",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "all unit tests are green"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "unit tests are green"
+        },
+        "error": null
+      },
+      "prob": 0.9938,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"unit tests are green\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "jump focus downward",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_down"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_down",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9939,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"focus_down\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "escalate_agent",
+      "user": "check the git diff in omarchy-warm-claude",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "git diff in omarchy-warm-claude",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.7733,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"git diff in omarchy-warm-claude\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "bring the status bar back",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_bar"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd",
+          "minutes": 5
+        },
+        "error": null
+      },
+      "prob": 0.5833,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"toggle_dnd\", \"minutes\": 5}}\n</tool_call>. The status bar has been restored."
+    },
+    {
+      "category": "window_action",
+      "user": "leave full screen mode",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "fullscreen"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "fullscreen",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9943,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"fullscreen\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "pop this window out into floating mode",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "float"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "float",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9992,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"float\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my copy history",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what is your copy history?"
+        },
+        "error": null
+      },
+      "prob": 0.9969,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"what is your copy history?\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_display",
+      "user": "tone down the display brightness",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 75
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"down\", \"value\": 75}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "restart odin-voice-stt-proxy and verify /health",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "odin-voice-stt-proxy"
+        },
+        "error": null
+      },
+      "prob": 0.8802,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"odin-voice-stt-proxy\"}}\n</tool_call>"
+    },
+    {
+      "category": "switch_workspace",
+      "user": "hop back to the prior workspace",
+      "gold": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "previous"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9358,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"close\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "escalate_local",
+      "user": "suggest a quick vegetarian lunch I can make in ten minutes",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "invalid JSON: Invalid \\escape: line 1 column 112 (char 111)"
+      },
+      "prob": 0.0,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": \"{\\n  \\\"text\\\": \\\"I can suggest a quick vegetarian lunch in ten minutes.\\\"\\}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "update my task list with the HuggingFace upload step",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "task_list"
+        },
+        "error": null
+      },
+      "prob": 0.1816,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"task_list\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the weather widget",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "weather"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "https://weather.com/weather/today/l/US/US",
+          "private": false
+        },
+        "error": null
+      },
+      "prob": 0.6148,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"https://weather.com/weather/today/l/US/US\", \"private\": false}}\n</tool_call>"
+    },
+    {
+      "category": "quick_reply",
+      "user": "what's 33 plus 17",
+      "gold": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "50."
+        }
+      },
+      "pred": {
+        "name": "add",
+        "arguments": {
+          "action": "set"
+        },
+        "error": "schema error: Unknown tool 'add'"
+      },
+      "prob": 0.8478,
+      "raw": "<tool_call>\n{\"name\": \"add\", \"arguments\": {\"action\": \"set\"}}\n</tool_call>."
+    },
+    {
+      "category": "escalate_agent",
+      "user": "debug the failing assertion in voice-test.sh",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "debug the failing assertion in voice-test.sh"
+        },
+        "error": null
+      },
+      "prob": 0.4075,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"debug the failing assertion in voice-test.sh\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "what type of coffee bean has the most caffeine",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "coffee bean caffeine content",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.9645,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"coffee bean caffeine content\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "adjust_display",
+      "user": "i can't see the display brighten it",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9987,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "tell me the name of this track",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "track name",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.6654,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"track name\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "launch the hex color dropper",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "color_picker"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "hex color dropper"
+        },
+        "error": null
+      },
+      "prob": 0.6919,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"hex color dropper\"}}\n</tool_call>"
+    },
+    {
+      "category": "see_screen",
+      "user": "look at my desktop and explain this graph",
+      "gold": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "look at my desktop and explain this graph"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "desktop"
+        },
+        "error": null
+      },
+      "prob": 0.5059,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"desktop\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "enable do not disturb mode",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.3335,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane to my right",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_right"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_right",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.5418,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"focus_right\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane to my left",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_left"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        },
+        "error": null
+      },
+      "prob": 0.4295,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"clipboard\"}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "jump focus right",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_right"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_right",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9919,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"focus_right\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane above",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_up"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        },
+        "error": null
+      },
+      "prob": 0.7303,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"clipboard\"}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "blow this window up to full screen",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "fullscreen"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "fullscreen",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9802,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"fullscreen\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me check today's weather",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "weather"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=London"
+        },
+        "error": null
+      },
+      "prob": 0.733,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"https://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=London\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "run git log on the portal repository",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "git log portal repository",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.8526,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"git log portal repository\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my local models",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "local-models"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what are my local models?"
+        },
+        "error": null
+      },
+      "prob": 0.3283,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"what are my local models?\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "relocate this active pane over to workspace 5",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 5
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 5
+        },
+        "error": "schema error: adjust_display.action='move_workspace' not in ['up', 'down', 'set', 'nightlight']"
+      },
+      "prob": 0.38,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"move_workspace\", \"workspace\": 5}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "tone down the sound a little",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 50
+        },
+        "error": null
+      },
+      "prob": 0.947,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"down\", \"value\": 50}}\n</tool_call>"
+    },
+    {
+      "category": "multiturn",
+      "user": "now push that branch to my fork",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "local"
+        },
+        "error": null
+      },
+      "prob": 0.7049,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"local\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me pick a wifi network",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "network"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "wifi"
+        },
+        "error": null
+      },
+      "prob": 0.4852,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"wifi\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "shift this window leftward",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "swap_left"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "left"
+        },
+        "error": "schema error: window_action.action='left' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.9995,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"left\"}}\n</tool_call>."
+    },
+    {
+      "category": "adjust_audio",
+      "user": "take it off mute",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9941,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"unmute\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "open_url",
+      "user": "open lwn.net incognito please",
+      "gold": {
+        "name": "open_url",
+        "arguments": {
+          "url": "lwn.net",
+          "private": true
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "lwn.net"
+        },
+        "error": null
+      },
+      "prob": 0.9632,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"lwn.net\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "cut the audio",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9969,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"mute\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "pop open agents",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "agents"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "agents"
+        },
+        "error": null
+      },
+      "prob": 0.7247,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"agents\"}}\n</tool_call>."
+    },
+    {
+      "category": "adjust_audio",
+      "user": "dial the speaker volume to twenty percent",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 20
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 20
+        },
+        "error": null
+      },
+      "prob": 0.5416,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 20}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "shift this window rightward",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "swap_right"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "right"
+        },
+        "error": "schema error: window_action.action='right' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.9981,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"right\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "put on a 12 minute countdown for bread",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 12,
+          "label": "bread"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "dark"
+        },
+        "error": null
+      },
+      "prob": 0.4243,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"dark\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "way too loud bring it down",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 75
+        },
+        "error": null
+      },
+      "prob": 0.8486,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"down\", \"value\": 75}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "fix the syntax error in my python training script",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "fix the syntax error in my python training script\n\nPlease provide the corrected code."
+        },
+        "error": null
+      },
+      "prob": 0.609,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"fix the syntax error in my python training script\\n\\nPlease provide the corrected code.\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "compare Q4_0 and Q8_0 quantization trade offs",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "Q4_0 vs Q8_0 quantization trade-offs",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.748,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"Q4_0 vs Q8_0 quantization trade-offs\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "flush every notification",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "clear_notifications"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status",
+          "value": 1
+        },
+        "error": "schema error: Unknown arg 'value' for media_control"
+      },
+      "prob": 0.8303,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": \"{\\n  \\\"action\\\": \\\"status\\\",\\n  \\\"value\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "adjust_audio",
+      "user": "silence everything",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot",
+          "minutes": 0,
+          "label": "silence"
+        },
+        "error": null
+      },
+      "prob": 0.8989,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"screenshot\", \"minutes\": 0, \"label\": \"silence\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "rewind to the prior track",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "previous"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "rewind to the prior track"
+        },
+        "error": null
+      },
+      "prob": 0.3292,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"rewind to the prior track\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "give me more volume",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9667,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up installed local models",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "local-models"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "local-models"
+        },
+        "error": null
+      },
+      "prob": 0.8034,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"local-models\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up speaker settings",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "audio"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot",
+          "minutes": 5,
+          "label": "speaker"
+        },
+        "error": null
+      },
+      "prob": 0.6646,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"screenshot\\\",\\n  \\\"minutes\\\": 5,\\n  \\\"label\\\": \\\"speaker\\\"\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "quick_reply",
+      "user": "what is 96 divided by 8",
+      "gold": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "12."
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "96 divided by 8"
+        },
+        "error": null
+      },
+      "prob": 0.6418,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"96 divided by 8\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "put on a 4 minute countdown for soup",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 4,
+          "label": "soup"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "dark"
+        },
+        "error": null
+      },
+      "prob": 0.4498,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"dark\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "put on a 20 minute countdown for rice",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 20,
+          "label": "rice"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "dark"
+        },
+        "error": null
+      },
+      "prob": 0.5054,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"dark\"}}\n</tool_call>"
+    },
+    {
+      "category": "web_search",
+      "user": "search public github for astral-sh uv",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "astral-sh uv",
+          "engine": "github"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "public github astral-sh uv",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.9956,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"public github astral-sh uv\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "let the audio play again",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9907,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"set\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "open_app",
+      "user": "spin up the file browser for me",
+      "gold": {
+        "name": "open_app",
+        "arguments": {
+          "name": "files"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "browser"
+        },
+        "error": null
+      },
+      "prob": 0.9287,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"browser\"}}\n</tool_call>."
+    },
+    {
+      "category": "escalate_agent",
+      "user": "search my project files for the audio timeout constant",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "audio timeout constant project files",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.993,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"audio timeout constant project files\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "mind could we switch the vibe to cat puccin latte",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "catppuccin-latte"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "nightlight",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.2591,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"nightlight\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "trade places with the right pane",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "swap_right"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        },
+        "error": null
+      },
+      "prob": 0.7446,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"clipboard\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "can you break that down a little simpler",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "Can you break that down a little simpler?"
+        },
+        "error": null
+      },
+      "prob": 0.6442,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"Can you break that down a little simpler?\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "dial the speaker volume to 85 percent",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 85
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 85
+        },
+        "error": null
+      },
+      "prob": 0.4079,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 85}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the application grid",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "apps"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "grid"
+        },
+        "error": null
+      },
+      "prob": 0.9681,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"grid\"}}\n</tool_call>."
+    },
+    {
+      "category": "escalate_local",
+      "user": "what is the central theme of Mary Shelley's Frankenstein",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "central theme of Mary Shelley's Frankenstein"
+        },
+        "error": null
+      },
+      "prob": 0.3912,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": \"{\\n  \\\"text\\\": \\\"central theme of Mary Shelley's Frankenstein\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "take a quick screen grab",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "take a quick screen grab"
+        },
+        "error": null
+      },
+      "prob": 0.999,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"take a quick screen grab\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "why do mechanical switches have different actuation forces",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "Mechanical switches have different actuation forces because they are designed to operate under varying mechanical loads. The force required to overcome inertia and overcome friction varies with the size of the load, the material properties, and the operating conditions."
+        },
+        "error": null
+      },
+      "prob": 0.6118,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": \"{\\n  \\\"text\\\": \\\"Mechanical switches have different actuation forces because they are designed to operate under varying mechanica"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the reminders list",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "reminders"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "open_reminders",
+          "workspace": 1
+        },
+        "error": "schema error: window_action.action='open_reminders' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.3014,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"open_reminders\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "escalate_agent",
+      "user": "ssh to odin2 and inspect journalctl for errors",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "ssh"
+        },
+        "error": null
+      },
+      "prob": 0.8761,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"ssh\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"https://journalctl.io\", \"private\": false}}\n</tool"
+    },
+    {
+      "category": "adjust_display",
+      "user": "this screen is blinding me dim it",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "this screen is blinding me dim"
+        },
+        "error": null
+      },
+      "prob": 0.8363,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"this screen is blinding me dim\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "move to the next song",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.445,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"move_workspace\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "pop open the sound panel",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "audio"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "sound"
+        },
+        "error": "schema error: open_panel.panel='sound' not in ['audio', 'bluetooth', 'network', 'monitor', 'clipboard', 'emojis', 'menu', 'apps', 'weather', 'speedtest', 'power', 'agents', 'local-models', 'reminders']"
+      },
+      "prob": 0.9987,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"sound\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "add a regression test to test_voice_stt_proxy.py",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "I need to add a regression test to test_voice_stt_proxy.py."
+        },
+        "error": null
+      },
+      "prob": 0.7206,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": \"{\\n  \\\"text\\\": \\\"I need to add a regression test to test_voice_stt_proxy.py.\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "use balanced power profile",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "power_balanced"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "power_performance",
+          "minutes": 5,
+          "label": "power"
+        },
+        "error": null
+      },
+      "prob": 0.7099,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"power_performance\", \"minutes\": 5, \"label\": \"power\"}}\n</tool_call>"
+    },
+    {
+      "category": "switch_workspace",
+      "user": "slide over to the next desktop",
+      "gold": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "next"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "next",
+          "workspace": 1
+        },
+        "error": "schema error: desktop_action.action='next' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.753,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"next\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "align this floating window to the center",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "center"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "center",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9987,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"center\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "how much juice do I have left",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "battery"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.58,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": \"{\\n  \\\"action\\\": \\\"down\\\",\\n  \\\"value\\\": 100\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "move window to screen center",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "center"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "center",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"center\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "trade places with the left pane",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "swap_left"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "left"
+        },
+        "error": null
+      },
+      "prob": 0.4812,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"left\"}}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "mind dress the desktop in ever forest",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "everforest"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "ever forest"
+        },
+        "error": null
+      },
+      "prob": 0.5011,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"ever forest\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "do you have the time",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "time"
+        }
+      },
+      "pred": {
+        "name": "get_current_time",
+        "arguments": {
+          "assistant_mode": "assistant"
+        },
+        "error": "schema error: Unknown tool 'get_current_time'"
+      },
+      "prob": 0.2262,
+      "raw": "<tool_call>\n{\"name\": \"get_current_time\", \"arguments\": {\"assistant_mode\": \"assistant\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "invert the window split",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "toggle_split"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9528,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"move_workspace\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "halt media playback",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "stop"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status"
+        },
+        "error": null
+      },
+      "prob": 0.9965,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": \"{\\n  \\\"action\\\": \\\"status\\\"\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "set_theme_bg",
+      "user": "cycle to the next background",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "next_background"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "next",
+          "value": 1
+        },
+        "error": "schema error: adjust_display.action='next' not in ['up', 'down', 'set', 'nightlight']"
+      },
+      "prob": 0.8201,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"next\", \"value\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up restart and power options",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "power"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "restart",
+          "minutes": 5
+        },
+        "error": "schema error: desktop_action.action='restart' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.7959,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"restart\\\",\\n  \\\"minutes\\\": 5\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "adjust_display",
+      "user": "more backlight please",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "nightlight",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9967,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"nightlight\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "how do you compute the volume of a sphere",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no <tool_call> block in 'The volume \\\\(V\\\\) of a sphere is given by the formula  \\n\\n\\\\[\\nV = \\\\frac{4}{3}\\\\pi r^{3}.\\n\\\\]\\n\\nFor example, if the radius \\\\(r\\\\'"
+      },
+      "prob": 0.0,
+      "raw": "The volume \\(V\\) of a sphere is given by the formula  \n\n\\[\nV = \\frac{4}{3}\\pi r^{3}.\n\\]\n\nFor example, if the radius \\(r\\) is 5 units, the volume is  \n\n\\[\nV = \\frac{4}{3}\\pi (5)^{3}"
+    },
+    {
+      "category": "open_panel",
+      "user": "measure my download speed",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "speedtest"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "invalid JSON: Invalid \\escape: line 1 column 93 (char 92)"
+      },
+      "prob": 0.0,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": \"{\\n  \\\"text\\\": \\\"I need your current download speed.\\\"\\}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "count down 40 minutes from now",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 40
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 40
+        },
+        "error": null
+      },
+      "prob": 0.8147,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": \"{\\n  \\\"action\\\": \\\"down\\\",\\n  \\\"value\\\": 40\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "get rid of all notification banners",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "clear_notifications"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_notifications",
+          "minutes": 5
+        },
+        "error": "schema error: desktop_action.action='toggle_notifications' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.7591,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"toggle_notifications\\\",\\n  \\\"minutes\\\": 5\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the speed test",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "speedtest"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "https://www.speedtest.net",
+          "private": false
+        },
+        "error": null
+      },
+      "prob": 0.9976,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"https://www.speedtest.net\", \"private\": false}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the agent dashboard",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "agents"
+        }
+      },
+      "pred": {
+        "name": "open_agent",
+        "arguments": {
+          "name": "agent-dashboard"
+        },
+        "error": "schema error: Unknown tool 'open_agent'"
+      },
+      "prob": 0.2475,
+      "raw": "<tool_call>\n{\"name\": \"open_agent\", \"arguments\": {\"name\": \"agent-dashboard\"}}\n</tool_call>."
+    },
+    {
+      "category": "escalate_local",
+      "user": "explain TCP congestion window scaling",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "TCP congestion window scaling"
+        },
+        "error": null
+      },
+      "prob": 0.5597,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": \"{\\n  \\\"text\\\": \\\"TCP congestion window scaling\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "pop open emoji selector",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "emojis"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "emoji selector"
+        },
+        "error": null
+      },
+      "prob": 0.6759,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"emoji selector\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "give me one more example of that",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "Give me one more example of that."
+        },
+        "error": null
+      },
+      "prob": 0.5685,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"Give me one more example of that.\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the emoji menu",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "emojis"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "emoji"
+        },
+        "error": null
+      },
+      "prob": 0.7954,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"emoji\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "push the volume higher",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.8953,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_display",
+      "user": "ease down the backlight",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down",
+          "value": 1
+        },
+        "error": null
+      },
+      "prob": 0.478,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"down\", \"value\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "kill the sound right now",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.7297,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"mute\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_display",
+      "user": "toggle warm screen mode",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "nightlight"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd",
+          "minutes": 5,
+          "label": "screen"
+        },
+        "error": null
+      },
+      "prob": 0.4424,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"toggle_dnd\", \"minutes\": 5, \"label\": \"screen\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "check how much free RAM is left on the portal right now",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenrecord",
+          "minutes": 5,
+          "label": "Check RAM"
+        },
+        "error": null
+      },
+      "prob": 0.3341,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"screenrecord\\\",\\n  \\\"minutes\\\": 5,\\n  \\\"label\\\": \\\"Check RAM\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field pushing the final commit now",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "pushing the final commit now"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status",
+          "value": "commit"
+        },
+        "error": "schema error: Unknown arg 'value' for media_control"
+      },
+      "prob": 0.7102,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": \"{\\n  \\\"action\\\": \\\"status\\\",\\n  \\\"value\\\": \\\"commit\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "stop popping up notifications",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "cancel_notifications",
+          "minutes": 5
+        },
+        "error": "schema error: window_action.action='cancel_notifications' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.6912,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"cancel_notifications\\\",\\n  \\\"minutes\\\": 5\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "open_panel",
+      "user": "pop open the main omarchy menu",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "menu"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "main"
+        },
+        "error": null
+      },
+      "prob": 0.8909,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"main\"}}\n</tool_call>."
+    },
+    {
+      "category": "adjust_display",
+      "user": "flip the blue light filter",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "nightlight"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.937,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "prevent automatic screen sleep",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_idle"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "I need help preventing automatic screen sleep."
+        },
+        "error": null
+      },
+      "prob": 0.5618,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"I need help preventing automatic screen sleep.\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me browse my apps",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "apps"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "local"
+        },
+        "error": null
+      },
+      "prob": 0.9746,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"local\"}}\n</tool_call>."
+    },
+    {
+      "category": "quick_reply",
+      "user": "what's 15 times 4",
+      "gold": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "60."
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "15 times 4"
+        },
+        "error": null
+      },
+      "prob": 0.7882,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"15 times 4\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "stage and commit my changes in luddite-voice-router",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "luddite-voice-router"
+        },
+        "error": null
+      },
+      "prob": 0.4702,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"luddite-voice-router\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_display",
+      "user": "push screen brightness higher",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9987,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "i can barely hear this turn it up",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "up"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9583,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "go back to what was just playing",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "previous"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "status"
+        },
+        "error": null
+      },
+      "prob": 0.8446,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": \"{\\n  \\\"action\\\": \\\"status\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "switch window animations off",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_animations"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "toggle_animations",
+          "workspace": 1
+        },
+        "error": "schema error: window_action.action='toggle_animations' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.9859,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"toggle_animations\", \"workspace\": 1}}\n</tool_call>"
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field the new kernel booted cleanly",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "the new kernel booted cleanly"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "new kernel booted cleanly"
+        },
+        "error": null
+      },
+      "prob": 0.8945,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"new kernel booted cleanly\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "change the tiling split orientation",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "toggle_split"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "move_workspace",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.3896,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"move_workspace\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "window_action",
+      "user": "jump focus upward",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_up"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_up",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9951,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"focus_up\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "stop every background job",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "stop",
+          "workspace": 1
+        },
+        "error": "schema error: window_action.action='stop' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.3362,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"stop\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "adjust_audio",
+      "user": "sound back on please",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 100
+        },
+        "error": null
+      },
+      "prob": 0.9929,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"set\", \"value\": 100}}\n</tool_call>"
+    },
+    {
+      "category": "see_screen",
+      "user": "what's happening in the active window right now",
+      "gold": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what's happening in the active window right now"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "status",
+          "workspace": 1
+        },
+        "error": "schema error: window_action.action='status' not in ['close', 'fullscreen', 'float', 'toggle_split', 'center', 'focus_left', 'focus_right', 'focus_up', 'focus_down', 'swap_left', 'swap_right', 'move_workspace']"
+      },
+      "prob": 0.9977,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"status\\\",\\n  \\\"workspace\\\": 1\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "escalate_local",
+      "user": "why does the ocean look blue",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "why does the ocean look blue",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.5045,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"why does the ocean look blue\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "see_screen",
+      "user": "tell me what this dialog box is asking",
+      "gold": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "tell me what this dialog box is asking"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "What this dialog box is asking?"
+        },
+        "error": null
+      },
+      "prob": 0.3349,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"What this dialog box is asking?\"}}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "hey can you please swap my color scheme over to nord",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "nord"
+        }
+      },
+      "pred": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "color_scheme"
+        },
+        "error": null
+      },
+      "prob": 0.7152,
+      "raw": "<tool_call>\n{\"name\": \"switch_workspace\", \"arguments\": {\"target\": \"color_scheme\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "count down 15 minutes from now",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 15
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 15
+        },
+        "error": null
+      },
+      "prob": 0.8518,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 15}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "summarize my unread inbox messages from today",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot",
+          "minutes": 5
+        },
+        "error": null
+      },
+      "prob": 0.3284,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": \"{\\n  \\\"action\\\": \\\"screenshot\\\",\\n  \\\"minutes\\\": 5\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "explain how speculative decoding speeds up inference",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "How does speculative decoding speed up inference?"
+        },
+        "error": null
+      },
+      "prob": 0.5708,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": \"{\\n  \\\"text\\\": \\\"How does speculative decoding speed up inference?\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "escalate_agent",
+      "user": "check whether my latest GitHub Actions run succeeded",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "GitHub Actions run succeeded",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.6506,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"GitHub Actions run succeeded\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "would you mind could we switch the vibe to tokyo night",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "tokyo-night"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "tokyo"
+        },
+        "error": null
+      },
+      "prob": 0.7014,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"tokyo\"}}\n</tool_call>"
+    },
+    {
+      "category": "set_theme",
+      "user": "hey can you please swap my color scheme over to ristretto",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "ristretto"
+        }
+      },
+      "pred": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "color_scheme"
+        },
+        "error": null
+      },
+      "prob": 0.4834,
+      "raw": "<tool_call>\n{\"name\": \"switch_workspace\", \"arguments\": {\"target\": \"color_scheme\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "save a screen capture",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "save a screen capture"
+        },
+        "error": null
+      },
+      "prob": 0.9987,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"save a screen capture\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "pass on this song",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "pass on this song"
+        },
+        "error": null
+      },
+      "prob": 0.6957,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"pass on this song\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane below",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_down"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        },
+        "error": null
+      },
+      "prob": 0.7763,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"clipboard\"}}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "collapse the top desktop bar",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_bar"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "collapse",
+          "label": "desktop"
+        },
+        "error": "schema error: desktop_action.action='collapse' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.7716,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"collapse\", \"label\": \"desktop\"}}\n</tool_call>"
+    },
+    {
+      "category": "web_search",
+      "user": "search public github for torvalds linux",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "torvalds linux",
+          "engine": "github"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "public github Torvalds Linux",
+          "engine": "github"
+        },
+        "error": null
+      },
+      "prob": 0.991,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"public github Torvalds Linux\\\",\\n  \\\"engine\\\": \\\"github\\\"\\n}\"}\n</tool_call>"
+    },
+    {
+      "category": "switch_workspace",
+      "user": "take me over to desktop three",
+      "gold": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "3"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle",
+          "label": "desktop"
+        },
+        "error": "schema error: desktop_action.action='toggle' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.8482,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"toggle\", \"label\": \"desktop\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up internet settings",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "network"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "internet"
+        },
+        "error": null
+      },
+      "prob": 0.2985,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"internet\"}}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "count down 6 minutes from now",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "set_timer",
+          "minutes": 6
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set",
+          "value": 6
+        },
+        "error": null
+      },
+      "prob": 0.8346,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\", \"value\": 6}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "switch to low power battery saver profile",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "power_saver"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd",
+          "minutes": 5,
+          "label": "low power battery saver"
+        },
+        "error": null
+      },
+      "prob": 0.8991,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"toggle_dnd\", \"minutes\": 5, \"label\": \"low power battery saver\"}}\n</tool_call>"
+    },
+    {
+      "category": "escalate_local",
+      "user": "who wrote The Hitchhiker's Guide to the Galaxy",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "The Hitchhiker's Guide to the Galaxy author",
+          "engine": "google"
+        },
+        "error": null
+      },
+      "prob": 0.9327,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": \"{\\n  \\\"query\\\": \\\"The Hitchhiker's Guide to the Galaxy author\\\",\\n  \\\"engine\\\": \\\"google\\\"\\n}\"}\n</tool_call>."
+    },
+    {
+      "category": "desktop_action",
+      "user": "give me today's calendar date",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "date"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "https://calendar.google.com/calendar/u/0/"
+        },
+        "error": null
+      },
+      "prob": 0.5296,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"https://calendar.google.com/calendar/u/0/\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my audio devices",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "audio"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "audio"
+        },
+        "error": null
+      },
+      "prob": 0.5007,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"audio\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "ease back on the volume",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "up",
+          "value": 80
+        },
+        "error": null
+      },
+      "prob": 0.9938,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"up\", \"value\": 80}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "sample a pixel color from the screen",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "color_picker"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "sample a pixel color from the screen"
+        },
+        "error": null
+      },
+      "prob": 0.9629,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"sample a pixel color from the screen\"}}\n</tool_call>"
+    },
+    {
+      "category": "window_action",
+      "user": "dismiss the focused window",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close",
+          "workspace": 1
+        },
+        "error": null
+      },
+      "prob": 0.9983,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"close\", \"workspace\": 1}}\n</tool_call>."
+    },
+    {
+      "category": "set_theme",
+      "user": "mind could we switch the vibe to hackerman",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "hackerman"
+        }
+      },
+      "pred": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "hackerman"
+        },
+        "error": null
+      },
+      "prob": 0.5219,
+      "raw": "<tool_call>\n{\"name\": \"switch_workspace\", \"arguments\": {\"target\": \"hackerman\"}}\n</tool_call>."
+    }
+  ]
+}

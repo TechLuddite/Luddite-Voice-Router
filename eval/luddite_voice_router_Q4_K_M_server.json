@@ -1,0 +1,374 @@
+{
+  "endpoint": "http://127.0.0.1:18577/v1",
+  "model": "router",
+  "total": 247,
+  "warmup_ms": 113.4,
+  "latency_ms": {
+    "p50": 55.1,
+    "mean": 62.5,
+    "p95": 76.2,
+    "min": 51.4,
+    "max": 277.3
+  },
+  "valid_schema_rate": 0.9757,
+  "tool_name_accuracy": 0.9514,
+  "exact_accuracy": 0.9231,
+  "omavoice_e2e_pass_rate": 0.9109,
+  "false_positive_side_effect_count": 0,
+  "false_positive_side_effect_rate": 0.0,
+  "mean_tool_prob": 0.9826,
+  "error_count": 19,
+  "errors": [
+    {
+      "category": "media_control",
+      "user": "toggle playback",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "media_control",
+      "user": "hold the music for a sec",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9984,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "what did I just copy earlier",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what did I just copy earlier"
+        },
+        "error": null
+      },
+      "prob": 0.9963,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field grabbing tacos on the way back",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "grabbing tacos on the way back"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "tacos on the way back"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "let me adjust my monitor layout",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "monitor"
+        }
+      },
+      "pred": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "next"
+        },
+        "error": null
+      },
+      "prob": 0.35,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "web_search",
+      "user": "find youtube videos on synthesizer ambient jam",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthesizer ambient jam",
+          "engine": "youtube"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthizer ambient jam",
+          "engine": "youtube"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field all unit tests are green",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "all unit tests are green"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "unit tests are green"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my copy history",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "see my copy history"
+        },
+        "error": null
+      },
+      "prob": 0.9585,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane to my right",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_right"
+        }
+      },
+      "pred": {
+        "name": "switch_workspace",
+        "arguments": {
+          "target": "next"
+        },
+        "error": null
+      },
+      "prob": 0.746,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "window_action",
+      "user": "select the pane to my left",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "focus_left"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "monitor"
+        },
+        "error": null
+      },
+      "prob": 0.3665,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "adjust_audio",
+      "user": "cut the audio",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the application grid",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "apps"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Grid"
+        },
+        "error": null
+      },
+      "prob": 0.9393,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "escalate_local",
+      "user": "how do you compute the volume of a sphere",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To compute the volume of a sphere, you can use the formula:\\n\\n\\\\[ V = \\\\')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "measure my download speed",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "speedtest"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To measure your download speed, open Open Speed Test and click the \"T')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "adjust_display",
+      "user": "ease down the backlight",
+      "gold": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "down"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To adjust the screen brightness, use the `adjust_display` function wi')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "desktop_action",
+      "user": "stop popping up notifications",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To stop popping up notifications, you can try the following:\\n\\n1. Clea')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "desktop_action",
+      "user": "prevent automatic screen sleep",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_idle"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To prevent automatic screen sleep, you can toggle the desktop setting')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field the new kernel booted cleanly",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "the new kernel booted cleanly"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "booted cleanly"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "escalate_agent",
+      "user": "summarize my unread inbox messages from today",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": null,
+        "arguments": null,
+        "error": "no tool_calls (content='<tool_call>To summarize your unread inbox messages from today, I can check your ')"
+      },
+      "prob": null,
+      "esc_alt": 0.0
+    }
+  ]
+}

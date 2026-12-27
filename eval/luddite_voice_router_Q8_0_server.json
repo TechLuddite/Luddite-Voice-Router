@@ -1,0 +1,253 @@
+{
+  "endpoint": "http://127.0.0.1:18577/v1",
+  "model": "router",
+  "total": 247,
+  "warmup_ms": 111.4,
+  "latency_ms": {
+    "p50": 56.5,
+    "mean": 58.8,
+    "p95": 73.4,
+    "min": 52.9,
+    "max": 86.3
+  },
+  "valid_schema_rate": 1.0,
+  "tool_name_accuracy": 0.9798,
+  "exact_accuracy": 0.9514,
+  "omavoice_e2e_pass_rate": 0.9433,
+  "false_positive_side_effect_count": 0,
+  "false_positive_side_effect_rate": 0.0,
+  "mean_tool_prob": 0.9945,
+  "error_count": 12,
+  "errors": [
+    {
+      "category": "media_control",
+      "user": "hold the music for a sec",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "what did I just copy earlier",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what did I just copy earlier"
+        },
+        "error": null
+      },
+      "prob": 0.9894,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field grabbing tacos on the way back",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "grabbing tacos on the way back"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "tacos on the way back"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "web_search",
+      "user": "find youtube videos on synthesizer ambient jam",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthesizer ambient jam",
+          "engine": "youtube"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthizer ambient jam",
+          "engine": "youtube"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field all unit tests are green",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "all unit tests are green"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "unit tests are green"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my copy history",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "see my copy history"
+        },
+        "error": null
+      },
+      "prob": 0.972,
+      "esc_alt": 0.0004
+    },
+    {
+      "category": "quick_reply",
+      "user": "what's 33 plus 17",
+      "gold": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "50."
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "55."
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "adjust_audio",
+      "user": "cut the audio",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "adjust_audio",
+      "user": "let the audio play again",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        },
+        "error": null
+      },
+      "prob": 0.9691,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the application grid",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "apps"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Grid"
+        },
+        "error": null
+      },
+      "prob": 0.5921,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up restart and power options",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "power"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Restart"
+        },
+        "error": null
+      },
+      "prob": 0.9984,
+      "esc_alt": 0.0
+    },
+    {
+      "category": "desktop_action",
+      "user": "stop popping up notifications",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "clear_notifications"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "esc_alt": 0.0
+    }
+  ]
+}

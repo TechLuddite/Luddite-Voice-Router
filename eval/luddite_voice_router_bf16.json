@@ -1,0 +1,340 @@
+{
+  "model_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/artifacts/merged-bf16",
+  "eval_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/data/eval.jsonl",
+  "total": 247,
+  "elapsed_sec": 19.05,
+  "valid_schema_rate": 0.9919,
+  "tool_name_accuracy": 0.9757,
+  "exact_accuracy": 0.9514,
+  "false_positive_side_effect_count": 0,
+  "false_positive_side_effect_rate": 0.0,
+  "non_action_total": 49,
+  "mean_tool_prob_all": 0.9937,
+  "mean_tool_prob_correct": 0.9956,
+  "omavoice_confidence_pass_rate": 0.9393,
+  "per_category": {
+    "adjust_audio": {
+      "total": 16,
+      "tool_acc": 0.9375,
+      "exact_acc": 0.875
+    },
+    "adjust_display": {
+      "total": 12,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "desktop_action": {
+      "total": 40,
+      "tool_acc": 1.0,
+      "exact_acc": 0.975
+    },
+    "dictate_text": {
+      "total": 6,
+      "tool_acc": 1.0,
+      "exact_acc": 0.8333
+    },
+    "escalate_agent": {
+      "total": 15,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "escalate_local": {
+      "total": 18,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "media_control": {
+      "total": 12,
+      "tool_acc": 0.9167,
+      "exact_acc": 0.8333
+    },
+    "multiturn": {
+      "total": 4,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "open_app": {
+      "total": 15,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "open_panel": {
+      "total": 33,
+      "tool_acc": 0.8788,
+      "exact_acc": 0.8788
+    },
+    "open_url": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "quick_reply": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 0.875
+    },
+    "see_screen": {
+      "total": 6,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "set_theme": {
+      "total": 14,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "set_theme_bg": {
+      "total": 3,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "switch_workspace": {
+      "total": 4,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "web_search": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 0.875
+    },
+    "window_action": {
+      "total": 25,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    }
+  },
+  "error_count": 12,
+  "errors": [
+    {
+      "category": "media_control",
+      "user": "toggle playback",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "toggle_play_pause"
+        },
+        "error": "schema error: media_control.action='toggle_play_pause' not in ['play_pause', 'next', 'previous', 'stop', 'status']"
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"toggle_play_pause\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "hold the music for a sec",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"next\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "what did I just copy earlier",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "what did I just copy earlier"
+        },
+        "error": null
+      },
+      "prob": 0.9673,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"what did I just copy earlier\"}}\n</tool_call>"
+    },
+    {
+      "category": "dictate_text",
+      "user": "please dictate into the active field grabbing tacos on the way back",
+      "gold": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "grabbing tacos on the way back"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "tacos on the way back"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"tacos on the way back\"}}\n</tool_call>"
+    },
+    {
+      "category": "web_search",
+      "user": "find youtube videos on synthesizer ambient jam",
+      "gold": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthesizer ambient jam",
+          "engine": "youtube"
+        }
+      },
+      "pred": {
+        "name": "web_search",
+        "arguments": {
+          "query": "synthizer ambient jam",
+          "engine": "youtube"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"synthizer ambient jam\", \"engine\": \"youtube\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "let me see my copy history",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "clipboard"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "see my copy history"
+        },
+        "error": null
+      },
+      "prob": 0.9737,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"see my copy history\"}}\n</tool_call>"
+    },
+    {
+      "category": "quick_reply",
+      "user": "what's 33 plus 17",
+      "gold": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "50."
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "55."
+        },
+        "error": null
+      },
+      "prob": 0.9995,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"55.\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "cut the audio",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "mute"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "down"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"down\"}}\n</tool_call>"
+    },
+    {
+      "category": "adjust_audio",
+      "user": "let the audio play again",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "unmute"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_pause"
+        },
+        "error": null
+      },
+      "prob": 0.9603,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"play_pause\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up the application grid",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "apps"
+        }
+      },
+      "pred": {
+        "name": "open_app_grid",
+        "arguments": {
+          "name": "Grid"
+        },
+        "error": "schema error: Unknown tool 'open_app_grid'"
+      },
+      "prob": 0.5882,
+      "raw": "<tool_call>\n{\"name\": \"open_app_grid\", \"arguments\": {\"name\": \"Grid\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_panel",
+      "user": "bring up restart and power options",
+      "gold": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "power"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Restart"
+        },
+        "error": null
+      },
+      "prob": 0.9984,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Restart\"}}\n</tool_call>"
+    },
+    {
+      "category": "desktop_action",
+      "user": "stop popping up notifications",
+      "gold": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_dnd"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "clear_notifications"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"clear_notifications\"}}\n</tool_call>"
+    }
+  ]
+}
