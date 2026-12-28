@@ -1,0 +1,136 @@
+{
+  "model_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/artifacts/merged-bf16",
+  "eval_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/data/eval_hard.jsonl",
+  "total": 72,
+  "elapsed_sec": 7.94,
+  "valid_schema_rate": 1.0,
+  "tool_name_accuracy": 0.9444,
+  "exact_accuracy": 0.9444,
+  "false_positive_side_effect_count": 3,
+  "false_positive_side_effect_rate": 0.0577,
+  "non_action_total": 52,
+  "mean_tool_prob_all": 0.9795,
+  "mean_tool_prob_correct": 0.9917,
+  "omavoice_confidence_pass_rate": 0.9028,
+  "per_category": {
+    "hard_ambient_meta": {
+      "total": 15,
+      "tool_acc": 0.8667,
+      "exact_acc": 0.8667
+    },
+    "hard_antisticky": {
+      "total": 12,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "hard_close_active": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "hard_close_named": {
+      "total": 8,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "hard_compound": {
+      "total": 5,
+      "tool_acc": 0.8,
+      "exact_acc": 0.8
+    },
+    "hard_status_service": {
+      "total": 10,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "hard_term_exec": {
+      "total": 6,
+      "tool_acc": 1.0,
+      "exact_acc": 1.0
+    },
+    "hard_ui_nav": {
+      "total": 8,
+      "tool_acc": 0.875,
+      "exact_acc": 0.875
+    }
+  },
+  "error_count": 4,
+  "errors": [
+    {
+      "category": "hard_ambient_meta",
+      "user": "Wait a sec, I need to check on dinner.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "I can hear you clearly."
+        },
+        "error": null
+      },
+      "prob": 0.7691,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"I can hear you clearly.\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Never mind, skip it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9939,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"next\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Paste that summary into the open editor.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "summary"
+        },
+        "error": null
+      },
+      "prob": 0.5311,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"summary\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Change to Nord and also open my project notes.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "nord"
+        },
+        "error": null
+      },
+      "prob": 0.7937,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"nord\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Obsidian\"}}\n</tool_call>"
+    }
+  ]
+}

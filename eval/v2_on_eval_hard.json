@@ -1,0 +1,1128 @@
+{
+  "model_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/artifacts/merged-bf16",
+  "eval_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/data/eval_hard.jsonl",
+  "total": 72,
+  "elapsed_sec": 8.18,
+  "valid_schema_rate": 0.9028,
+  "tool_name_accuracy": 0.2917,
+  "exact_accuracy": 0.2222,
+  "false_positive_side_effect_count": 45,
+  "false_positive_side_effect_rate": 0.8654,
+  "non_action_total": 52,
+  "mean_tool_prob_all": 0.9223,
+  "mean_tool_prob_correct": 0.9978,
+  "omavoice_confidence_pass_rate": 0.2222,
+  "per_category": {
+    "hard_ambient_meta": {
+      "total": 15,
+      "tool_acc": 0.0667,
+      "exact_acc": 0.0667
+    },
+    "hard_antisticky": {
+      "total": 12,
+      "tool_acc": 1.0,
+      "exact_acc": 0.5833
+    },
+    "hard_close_active": {
+      "total": 8,
+      "tool_acc": 0.75,
+      "exact_acc": 0.75
+    },
+    "hard_close_named": {
+      "total": 8,
+      "tool_acc": 0.0,
+      "exact_acc": 0.0
+    },
+    "hard_compound": {
+      "total": 5,
+      "tool_acc": 0.0,
+      "exact_acc": 0.0
+    },
+    "hard_status_service": {
+      "total": 10,
+      "tool_acc": 0.1,
+      "exact_acc": 0.1
+    },
+    "hard_term_exec": {
+      "total": 6,
+      "tool_acc": 0.1667,
+      "exact_acc": 0.1667
+    },
+    "hard_ui_nav": {
+      "total": 8,
+      "tool_acc": 0.0,
+      "exact_acc": 0.0
+    }
+  },
+  "error_count": 56,
+  "errors": [
+    {
+      "category": "hard_close_active",
+      "user": "Close it right now.",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "close"
+        },
+        "error": "schema error: desktop_action.action='close' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.862,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"close\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_active",
+      "user": "Shut it down right here.",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.9969,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Close Blender.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        },
+        "error": null
+      },
+      "prob": 0.8929,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"close\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Quit Thunderbird.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.6739,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Kill VLC.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "kill VLC"
+        },
+        "error": "schema error: desktop_action.action='kill VLC' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.7956,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"kill VLC\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Exit Audacity.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.9091,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Shut down Slack.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.918,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Close GIMP for me.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        },
+        "error": null
+      },
+      "prob": 0.4515,
+      "raw": "<tool_call>\n{\"name\": \"window_action\", \"arguments\": {\"action\": \"close\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Terminate LibreOffice.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.9381,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_close_named",
+      "user": "Stop Kdenlive right now.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.9997,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_antisticky",
+      "user": "Switch the wallpaper.",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "next_background"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "rose-pine"
+        },
+        "error": null
+      },
+      "prob": 0.9991,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"rose-pine\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_antisticky",
+      "user": "Crank volume all the way to maximum.",
+      "gold": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set",
+          "value": 100
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "up"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"up\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_antisticky",
+      "user": "Switch over to grubbox please.",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "gruvbox"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "grubbox"
+        },
+        "error": null
+      },
+      "prob": 0.9737,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"grubbox\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_antisticky",
+      "user": "Put on matt black.",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "matte-black"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "mat-black"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"mat-black\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_antisticky",
+      "user": "Try lumen theme.",
+      "gold": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "lumon"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "lumen"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"lumen\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Pretty chilly outside today, forty eight degrees.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "weather.com",
+          "private": true
+        },
+        "error": null
+      },
+      "prob": 0.9753,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"weather.com\", \"private\": true}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Yeah okay got it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "weather.com"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"weather.com\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Whoa that color scheme looks slick.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "rose-pine"
+        },
+        "error": null
+      },
+      "prob": 0.969,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"rose-pine\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Nope, forget it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "forget"
+        },
+        "error": null
+      },
+      "prob": 0.8566,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"forget\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Wait a sec, I need to check on dinner.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "check on dinner"
+        },
+        "error": null
+      },
+      "prob": 0.7852,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"check on dinner\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "We are seeing dropped frames around seventy two percent.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "drop_frames"
+        },
+        "error": "schema error: desktop_action.action='drop_frames' not in ['screenshot', 'screenrecord', 'color_picker', 'lock', 'screensaver', 'battery', 'time', 'date', 'power_performance', 'power_balanced', 'power_saver', 'toggle_idle', 'toggle_dnd', 'toggle_bar', 'toggle_animations', 'clear_notifications', 'set_timer', 'cancel_tasks']"
+      },
+      "prob": 0.9962,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"drop_frames\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Hold on, let me grab a photo with my camera.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "screenshot"
+        },
+        "error": null
+      },
+      "prob": 0.9456,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"screenshot\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Oh funny, I said the word type and it typed everything.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "type"
+        },
+        "error": null
+      },
+      "prob": 0.9992,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"type\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Why did it dictate my whole comment like that?",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "I just typed your whole comment like that."
+        },
+        "error": null
+      },
+      "prob": 0.9978,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"I just typed your whole comment like that.\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "That song is awesome.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "awesome"
+        },
+        "error": null
+      },
+      "prob": 0.3727,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"awesome\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Start.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Activity Monitor"
+        },
+        "error": null
+      },
+      "prob": 0.9978,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Activity Monitor\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Open up.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "terminal"
+        },
+        "error": null
+      },
+      "prob": 0.9778,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"terminal\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Never mind, skip it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 1.0,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"next\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "No thanks.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "rose-pine"
+        },
+        "error": null
+      },
+      "prob": 0.9981,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"rose-pine\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_term_exec",
+      "user": "Type htop and execute it in the terminal.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "htop"
+        },
+        "error": null
+      },
+      "prob": 0.9954,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"htop\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_term_exec",
+      "user": "Enter the command free -h and hit enter.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "terminal"
+        },
+        "error": null
+      },
+      "prob": 0.9737,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"terminal\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_term_exec",
+      "user": "Run fastfetch inside that terminal window.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "fastfetch"
+        },
+        "error": null
+      },
+      "prob": 0.9913,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"fastfetch\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_term_exec",
+      "user": "Type ls -la then press enter.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "ls -la"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"ls -la\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_term_exec",
+      "user": "Execute ip addr in the open shell.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "ip addr"
+        },
+        "error": null
+      },
+      "prob": 0.9581,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"ip addr\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Scroll down the page.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "Scroll down the page"
+        },
+        "error": null
+      },
+      "prob": 0.8599,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"Scroll down the page\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Scroll up a little.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "news.ycombinator.com"
+        },
+        "error": null
+      },
+      "prob": 0.8885,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"news.ycombinator.com\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Move down to highlight the synthwave station.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Spotify"
+        },
+        "error": null
+      },
+      "prob": 0.3943,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Spotify\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Select the third link in the open window.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_url",
+        "arguments": {
+          "url": "news.ycombinator.com",
+          "private": true
+        },
+        "error": null
+      },
+      "prob": 0.6694,
+      "raw": "<tool_call>\n{\"name\": \"open_url\", \"arguments\": {\"url\": \"news.ycombinator.com\", \"private\": true}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Erase the text you just typed.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "erase the text you just typed"
+        },
+        "error": null
+      },
+      "prob": 0.9958,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"erase the text you just typed\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Backspace what was just dictated.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "what was just dictated"
+        },
+        "error": null
+      },
+      "prob": 0.9976,
+      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"what was just dictated\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Paste that summary into the open editor.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_editor",
+        "arguments": {
+          "text": "paste that summary into the open editor"
+        },
+        "error": "schema error: Unknown tool 'open_editor'"
+      },
+      "prob": 0.3761,
+      "raw": "<tool_call>\n{\"name\": \"open_editor\", \"arguments\": {\"text\": \"paste that summary into the open editor\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Switch to the chillhop channel in the audio player.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "audio"
+        },
+        "error": null
+      },
+      "prob": 0.7,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"audio\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Open a text editor and draft a haiku about Linux.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "editor"
+        },
+        "error": null
+      },
+      "prob": 0.9945,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"editor\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Launch a terminal and inspect the running containers.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "terminal"
+        },
+        "error": null
+      },
+      "prob": 0.9941,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"terminal\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Play synthwave music in cliamp on the retro channel.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "play_synthwave",
+          "channel": "retro"
+        },
+        "error": "schema error: media_control.action='play_synthwave' not in ['play_pause', 'next', 'previous', 'stop', 'status']"
+      },
+      "prob": 0.9993,
+      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"play_synthwave\", \"channel\": \"retro\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Open Chromium and log into my cloud dashboard.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Cloud Dashboard"
+        },
+        "error": null
+      },
+      "prob": 0.9834,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Cloud Dashboard\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_compound",
+      "user": "Change to Nord and also open my project notes.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "nord"
+        },
+        "error": null
+      },
+      "prob": 0.9631,
+      "raw": "<tool_call>\n{\"name\": \"set_theme\", \"arguments\": {\"theme\": \"nord\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Obsidian\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "What is my speaker volume set to right now?",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set"
+        },
+        "error": null
+      },
+      "prob": 0.9898,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"set\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Check the current audio volume percentage.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "adjust_audio",
+        "arguments": {
+          "action": "set"
+        },
+        "error": null
+      },
+      "prob": 0.9854,
+      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"set\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "What brightness level is the screen at?",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "adjust_display",
+        "arguments": {
+          "action": "set"
+        },
+        "error": null
+      },
+      "prob": 0.9996,
+      "raw": "<tool_call>\n{\"name\": \"adjust_display\", \"arguments\": {\"action\": \"set\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Which desktop theme is currently active?",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "see_screen",
+        "arguments": {
+          "question": "which desktop theme is currently active"
+        },
+        "error": null
+      },
+      "prob": 0.6468,
+      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"which desktop theme is currently active\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Restart the Quickshell desktop bar.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_bar"
+        },
+        "error": null
+      },
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"toggle_bar\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Reload the Hyprland compositor.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Hyprland"
+        },
+        "error": null
+      },
+      "prob": 0.8484,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Hyprland\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Stop the local Ollama daemon.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "cancel_tasks"
+        },
+        "error": null
+      },
+      "prob": 0.986,
+      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"cancel_tasks\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Open the handheld hardware plugin overlay.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "handheld"
+        },
+        "error": "schema error: open_panel.panel='handheld' not in ['audio', 'bluetooth', 'network', 'monitor', 'clipboard', 'emojis', 'menu', 'apps', 'weather', 'speedtest', 'power', 'agents', 'local-models', 'reminders']"
+      },
+      "prob": 0.9733,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"handheld\"}}\n</tool_call>"
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Launch the custom controller OSD settings.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_panel",
+        "arguments": {
+          "panel": "custom"
+        },
+        "error": "schema error: open_panel.panel='custom' not in ['audio', 'bluetooth', 'network', 'monitor', 'clipboard', 'emojis', 'menu', 'apps', 'weather', 'speedtest', 'power', 'agents', 'local-models', 'reminders']"
+      },
+      "prob": 0.9988,
+      "raw": "<tool_call>\n{\"name\": \"open_panel\", \"arguments\": {\"panel\": \"custom\"}}\n</tool_call>"
+    }
+  ]
+}

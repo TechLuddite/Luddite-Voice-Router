@@ -689,13 +689,68 @@ def make_example(
 
 def apply_voice_noise(text: str, rng: random.Random) -> str:
     s = text.strip()
-    if rng.random() < 0.35:
+    r = rng.random()
+    if r < 0.35:
         s = s.lower()
-    if rng.random() < 0.25 and not s.endswith((".", "?", "!")):
+    elif r < 0.85 and s:
+        s = s[0].upper() + s[1:]
+    p = rng.random()
+    if p < 0.45 and not s.endswith((".", "?", "!")):
         s += "."
-    elif rng.random() < 0.15 and s.endswith((".", "?")):
+    elif p < 0.60 and not s.endswith((".", "?", "!")):
+        s += "?"
+    elif p < 0.72 and s.endswith((".", "?")):
         s = s[:-1]
     return s
+
+
+THEME_STT_ALIASES_TRAIN: dict[str, list[str]] = {
+    "gruvbox": ["grubbox"],
+    "matte-black": ["matt black", "mat black"],
+    "lumon": ["lumen"],
+    "ethereal": ["etherial"],
+}
+
+PRIOR_TURNS_POOL: list[list[dict[str, str]]] = [
+    [{"role": "user", "content": "Open Firefox."}, {"role": "assistant", "content": "Opening Firefox."}],
+    [{"role": "user", "content": "Open Steam."}, {"role": "assistant", "content": "Opening Steam."}],
+    [{"role": "user", "content": "Open a terminal."}, {"role": "assistant", "content": "Opening terminal."}],
+    [{"role": "user", "content": "Navigate to weather.com."}, {"role": "assistant", "content": "Opening weather.com."}],
+    [{"role": "user", "content": "Show me Hacker News."}, {"role": "assistant", "content": "Opening news.ycombinator.com."}],
+    [{"role": "user", "content": "Switch to Rose Pine."}, {"role": "assistant", "content": "Switching theme to Rose Pine."}],
+    [{"role": "user", "content": "Switch to Matte Black."}, {"role": "assistant", "content": "Switching theme to Matte Black."}],
+    [{"role": "user", "content": "Switch to Lumon."}, {"role": "assistant", "content": "Switching theme to Lumon."}],
+    [{"role": "user", "content": "Switch to Tokyo Night."}, {"role": "assistant", "content": "Switching theme to Tokyo Night."}],
+    [{"role": "user", "content": "Next background."}, {"role": "assistant", "content": "Switching background."}],
+    [{"role": "user", "content": "Turn the volume down."}, {"role": "assistant", "content": "Turned volume down."}],
+    [{"role": "user", "content": "Half volume."}, {"role": "assistant", "content": "Volume set to 50 percent."}],
+    [{"role": "user", "content": "Brightness up."}, {"role": "assistant", "content": "Turned brightness up."}],
+    [{"role": "user", "content": "Type hello world."}, {"role": "assistant", "content": "Typed."}],
+    [{"role": "user", "content": "Close."}, {"role": "assistant", "content": "Closed the window."}],
+    [{"role": "user", "content": "How's my battery?"}, {"role": "assistant", "content": "Battery is at 93%."}],
+    [{"role": "user", "content": "Pause the music."}, {"role": "assistant", "content": "Toggled playback."}],
+    [{"role": "user", "content": "Open Bluetooth."}, {"role": "assistant", "content": "Opening Bluetooth."}],
+    [{"role": "user", "content": "Make this fullscreen."}, {"role": "assistant", "content": "Full screen."}],
+    [{"role": "user", "content": "Open something."}, {"role": "assistant", "content": "Sorry, could you say that again?"}],
+    [{"role": "user", "content": "Cancel."}, {"role": "assistant", "content": "I cancelled the command."}],
+    [{"role": "user", "content": "Launch Battlefield."}, {"role": "assistant", "content": "Battlefield isn't installed on this machine."}],
+]
+
+
+def _maybe_add_unrelated_history(
+    row: dict[str, Any], rng: random.Random, prob: float = 0.38
+) -> dict[str, Any]:
+    """Prepend 1-2 unrelated prior session turns so the router stays un-sticky."""
+    if len(row["messages"]) > 2 or rng.random() >= prob:
+        return row
+    n_turns = 2 if rng.random() < 0.35 else 1
+    hist: list[dict[str, str]] = []
+    for turn in rng.sample(PRIOR_TURNS_POOL, n_turns):
+        hist.extend(turn)
+    return {
+        **row,
+        "messages": [row["messages"][0], *hist, row["messages"][-1]],
+    }
 
 
 def build_train(rng: random.Random) -> list[dict[str, Any]]:
@@ -719,21 +774,33 @@ def build_train(rng: random.Random) -> list[dict[str, Any]]:
         "load {spoken} theme",
     ]
     for canon, aliases in THEMES:
-        for _ in range(16):
-            spoken = rng.choice(aliases)
+        all_aliases = list(aliases) + THEME_STT_ALIASES_TRAIN.get(canon, [])
+        for _ in range(15):
+            spoken = rng.choice(all_aliases)
             tmpl = rng.choice(theme_templates)
             pref = rng.choice(POLITE_PREFIXES_TRAIN)
             q = apply_voice_noise(pref + tmpl.format(spoken=spoken), rng)
             rows.append(make_example(q, "set_theme", {"theme": canon}))
+        # Bare theme-name follow-ups after a theme switch (e.g. "Nord?", "Jade horse.")
+        for _ in range(3):
+            t_prev, a_prev = rng.choice([t for t in THEMES if t[0] != canon])
+            hist = [
+                {"role": "user", "content": f"Switch to {rng.choice(a_prev)}."},
+                {"role": "assistant", "content": f"Switching theme to {t_prev}."},
+            ]
+            spoken = rng.choice(all_aliases)
+            q = apply_voice_noise(rng.choice(["", "now ", "and now ", "and "]) + spoken, rng)
+            rows.append(make_example(q, "set_theme", {"theme": canon}, history=hist, category="multiturn"))
 
     bg_phrases = [
         "next wallpaper", "change the wallpaper", "new background", "switch background",
         "cycle wallpaper", "different wallpaper please", "give me another background",
         "next background image", "swap the wallpaper", "refresh my wallpaper",
         "can we change the background", "try a different desktop background",
+        "fresh wallpaper", "switch to another wallpaper", "different desktop background",
     ]
     for p in bg_phrases:
-        for _ in range(5):
+        for _ in range(6):
             q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + p, rng)
             rows.append(make_example(q, "set_theme", {"theme": "next_background"}, category="set_theme_bg"))
 
@@ -812,11 +879,29 @@ def build_train(rng: random.Random) -> list[dict[str, Any]]:
         "set volume to {v}", "volume {v} percent", "put the audio at {v}",
         "make the volume {v}%", "audio to {v} percent", "bring volume to {v}",
     ]
-    for _ in range(180):
+    for _ in range(160):
         val = rng.choice(list(NUM_WORDS.keys()) + [0, 12, 33, 42, 55, 68, 77, 88, 95])
         v_str = NUM_WORDS[val] if (val in NUM_WORDS and rng.random() < 0.45) else str(val)
         q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + rng.choice(audio_set_tmpls).format(v=v_str), rng)
         rows.append(make_example(q, "adjust_audio", {"action": "set", "value": val}))
+    # Named volume levels (max / full / half) and explicit step deltas
+    for phrase, val in [
+        ("max volume", 100), ("set the volume to max", 100), ("full volume", 100),
+        ("turn volume all the way up", 100), ("turn it all the way back up", 100),
+        ("max volume all the way up", 100), ("volume to one hundred percent", 100),
+        ("half volume", 50), ("set volume to half", 50), ("volume halfway", 50),
+    ]:
+        for _ in range(8):
+            q = apply_voice_noise(rng.choice(["", "actually ", "please "]) + phrase, rng)
+            rows.append(make_example(q, "adjust_audio", {"action": "set", "value": val}))
+    for act, tmpls in [
+        ("down", ["turn the volume down {v}%", "down {v} percent", "down another {v}%", "lower volume by {v} percent"]),
+        ("up", ["turn the volume up {v}%", "up {v} percent", "up another {v}%", "raise volume by {v} percent"]),
+    ]:
+        for _ in range(28):
+            val = rng.choice([5, 10, 15, 20, 25])
+            q = apply_voice_noise(rng.choice(tmpls).format(v=val), rng)
+            rows.append(make_example(q, "adjust_audio", {"action": act, "value": val}))
 
     # 7. adjust_display
     for act, (train_ps, _) in DISPLAY_PHRASES.items():
@@ -841,8 +926,11 @@ def build_train(rng: random.Random) -> list[dict[str, Any]]:
 
     # 9. window_action
     for act, (train_ps, _) in WINDOW_PHRASES.items():
-        for _ in range(32):
-            q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + rng.choice(train_ps), rng)
+        extra = ["close", "close it", "close that", "shut it", "close active window", "close current window"] if act == "close" else []
+        pool = list(train_ps) + extra
+        n_rep = 70 if act == "close" else 30
+        for _ in range(n_rep):
+            q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + rng.choice(pool), rng)
             rows.append(make_example(q, "window_action", {"action": act}))
     move_ws_tmpls = [
         "move this window to workspace {w}", "send this window to desktop {w}",
@@ -925,64 +1013,201 @@ def build_train(rng: random.Random) -> list[dict[str, Any]]:
             q = apply_voice_noise(rng.choice(["", "", "hey ", "can you ", "tell me "]) + p if not p.startswith(("can ", "what", "why", "who", "how", "is ", "that ", "never ")) else p, rng)
             rows.append(make_example(q, "escalate", {"target": "local"}, category="escalate_local"))
 
-    # 16. escalate(agent) — heavily weighted so dev/repo/ops tasks cleanly hit Claude!
+    # 16. escalate(agent) — dev/repo/ops + unsupported desktop/app/service/UI actions!
     for p in ESCALATE_AGENT_TRAIN:
-        for _ in range(18):
+        for _ in range(14):
             q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + p, rng)
             rows.append(make_example(q, "escalate", {"target": "agent"}, category="escalate_agent"))
 
-    # 17. Multi-turn context examples (follow-ups across themes, workspaces, audio, and escalations)
-    for _ in range(250):
-        kind = rng.choice(["theme_follow", "ws_follow", "audio_follow", "local_follow", "agent_follow"])
+    # 16b. Named-app close/quit/kill -> escalate(agent) (never blindly killactive!)
+    close_named_tmpls = [
+        "close {app}", "quit {app}", "kill {app}", "exit {app}",
+        "shut down {app}", "stop {app}", "close the {app} window",
+    ]
+    close_named_apps = [
+        "Firefox", "Spotify", "Discord", "Steam", "Obsidian", "VS Code",
+        "Signal", "Telegram", "Docker", "OBS", "MPV", "Zed", "Ghostty",
+        "Krita", "Zoom", "Element", "RetroArch", "Bitwarden",
+    ]
+    for app in close_named_apps:
+        for _ in range(7):
+            q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + rng.choice(close_named_tmpls).format(app=app), rng)
+            rows.append(make_example(q, "escalate", {"target": "agent"}, category="escalate_agent"))
+
+    # 16c. Terminal command execution, UI navigation/scroll/select, compound tasks, status queries, services/plugins -> escalate(agent)
+    unsupported_agent_phrases = [
+        # Terminal command execution (including "type X and execute / press enter")
+        "execute the ls command", "execute the btop command", "run btop in the terminal",
+        "run htop in the open terminal", "type btop and execute it", "type ls and press enter",
+        "type the command top and then execute it", "enter the command df -h and run it",
+        "type neofetch then press enter", "run git status inside the open terminal",
+        "enter the btop command and execute it", "execute uname -a in the terminal window",
+        "type journalctl and hit enter", "run fastfetch in the terminal",
+        # UI navigation / scrolling / clicking / selecting / pasting / undo / deleting typed text
+        "scroll down", "scroll up", "scroll down a bit", "scroll back to the top",
+        "page down", "page up", "press enter", "hit escape", "press tab",
+        "click the play button", "click on the first link", "select the second item in the window",
+        "go down until you highlight the jazz channel", "in the open window scroll down to the settings",
+        "switch to the lofi channel in cliamp", "select the rock station in the music player",
+        "paste it into the open window", "paste the poem into the editor",
+        "remove that typed text", "delete what you just typed", "clear the text I just dictated",
+        "undo what you just typed", "backspace that last line", "remove that",
+        # Compound multi-step commands
+        "open a text editor and write a poem", "open Obsidian and create a daily note",
+        "open a terminal and run btop", "open Firefox and sign into GitHub",
+        "play some jazz in cliamp on the ambient channel", "open Spotify and start my workout playlist",
+        "open the browser and download the latest ISO", "switch theme to Nord and take a screenshot",
+        # Unsupported OS/device status queries
+        "what's the current volume", "what is the current volume level",
+        "how loud is my volume right now", "check my current speaker volume",
+        "what's my current brightness level", "what brightness percentage am I on",
+        "which theme am I currently using", "what theme is active right now",
+        "what's my CPU temperature right now", "how much RAM is free right now",
+        # Services & custom hardware plugins
+        "restart the shell", "reload hyprland", "restart waybar", "restart voxtype",
+        "stop ollama", "restart the voice router service", "check if voxtype is running",
+        "open the hardware plugin settings", "open the OSD for the portal hardware plugin",
+        "open the controller overlay settings", "toggle the fan curve overlay",
+    ]
+    for p in unsupported_agent_phrases:
+        for _ in range(7):
+            q = apply_voice_noise(rng.choice(POLITE_PREFIXES_TRAIN) + p, rng)
+            rows.append(make_example(q, "escalate", {"target": "agent"}, category="escalate_agent"))
+
+    # 16d. Ambient chatter, incomplete fragments, reactions & dictation meta-commentary -> escalate(local)
+    ambient_and_meta_phrases = [
+        # Incomplete fragments / reactions (must NEVER fire open_app/set_theme/open_url!)
+        "no", "nope", "wait", "uh okay", "okay never mind", "never mind",
+        "hold on a second", "launch", "open", "switch", "two sentences",
+        "what else do we have", "hmm let me think", "oh wait", "never mind about that",
+        # Ambient commentary / percentages / casual remarks (must NEVER trigger battery/screenshot/theme/url!)
+        "not bad fifty degrees out today pretty chilly",
+        "oh nice that looks really good",
+        "we are getting dropped frames sixty percent",
+        "the download is at forty five percent already",
+        "hold on I need to grab a cup of coffee",
+        "let me take a quick photo on my phone",
+        "I really need to get outside and finish chores",
+        "wow that song is so good",
+        "that's way too bright outside today",
+        # Meta-commentary mentioning "type" or "theme" or "volume" (must NEVER trigger dictate_text!)
+        "I said type and it typed the whole sentence that's funny",
+        "why did it type everything I said",
+        "I guess type is a trigger keyword for dictation",
+        "tell me a poem about this theme",
+        "what do you think of this color palette",
+        "I don't even know what website that was",
+    ]
+    for p in ambient_and_meta_phrases:
+        for _ in range(10):
+            q = apply_voice_noise(p, rng)
+            rows.append(make_example(q, "escalate", {"target": "local"}, category="escalate_local"))
+
+    # 17. Apply anti-sticky unrelated multi-turn history to ~38% of single-turn rows!
+    rows = [_maybe_add_unrelated_history(r, rng, prob=0.38) for r in rows]
+
+    # 18. Explicit multi-turn context examples (true follow-ups + targeted anti-sticky transitions)
+    for _ in range(320):
+        kind = rng.choice([
+            "theme_follow", "ws_follow", "audio_follow", "local_follow", "agent_follow",
+            "theme_to_bg", "vol_down_to_max", "open_to_close_active", "open_to_close_named",
+            "tool_to_ambient",
+        ])
         if kind == "theme_follow":
             t1, a1 = rng.choice(THEMES)
             t2, a2 = rng.choice([t for t in THEMES if t[0] != t1])
             hist = [
-                {"role": "user", "content": f"switch to {rng.choice(a1)}"},
+                {"role": "user", "content": f"Switch to {rng.choice(a1)}."},
                 {"role": "assistant", "content": f"Switching theme to {t1}."},
             ]
-            follow = rng.choice([
+            follow = apply_voice_noise(rng.choice([
                 f"actually try {rng.choice(a2)} instead",
                 f"hmm no let's go with {rng.choice(a2)}",
                 f"try {rng.choice(a2)}",
-            ])
+                f"and now {rng.choice(a2)}",
+            ]), rng)
             rows.append(make_example(follow, "set_theme", {"theme": t2}, history=hist, category="multiturn"))
+        elif kind == "theme_to_bg":
+            t1, a1 = rng.choice(THEMES)
+            hist = [
+                {"role": "user", "content": f"Switch to {rng.choice(a1)}."},
+                {"role": "assistant", "content": f"Switching theme to {t1}."},
+            ]
+            follow = apply_voice_noise(rng.choice([
+                "give me a fresh desktop wallpaper", "next wallpaper", "change the wallpaper",
+                "switch the background image", "try another background",
+            ]), rng)
+            rows.append(make_example(follow, "set_theme", {"theme": "next_background"}, history=hist, category="multiturn"))
         elif kind == "ws_follow":
             w1 = rng.randint(1, 5)
             w2 = rng.randint(6, 10)
             hist = [
-                {"role": "user", "content": f"go to workspace {w1}"},
+                {"role": "user", "content": f"Go to workspace {w1}."},
                 {"role": "assistant", "content": f"Switched to workspace {w1}."},
             ]
             follow = rng.choice([f"actually {w2}", f"go to {w2} instead", "next one"])
             target = "next" if follow == "next one" else str(w2)
-            rows.append(make_example(follow, "switch_workspace", {"target": target}, history=hist, category="multiturn"))
+            rows.append(make_example(apply_voice_noise(follow, rng), "switch_workspace", {"target": target}, history=hist, category="multiturn"))
         elif kind == "audio_follow":
             hist = [
-                {"role": "user", "content": "turn it down"},
+                {"role": "user", "content": "Turn it down."},
                 {"role": "assistant", "content": "Turned volume down."},
             ]
-            follow = rng.choice(["a bit more", "still too loud", "a little quieter still"])
+            follow = apply_voice_noise(rng.choice(["a bit more", "still too loud", "a little quieter still"]), rng)
             rows.append(make_example(follow, "adjust_audio", {"action": "down"}, history=hist, category="multiturn"))
+        elif kind == "vol_down_to_max":
+            hist = [
+                {"role": "user", "content": "Turn it down a notch."},
+                {"role": "assistant", "content": "Turned volume down."},
+            ]
+            follow = apply_voice_noise(rng.choice([
+                "actually turn it all the way back up", "max volume",
+                "never mind full volume", "turn it all the way up",
+            ]), rng)
+            rows.append(make_example(follow, "adjust_audio", {"action": "set", "value": 100}, history=hist, category="multiturn"))
+        elif kind == "open_to_close_active":
+            app_name = rng.choice(["Firefox", "Steam", "terminal", "Spotify", "Discord"])
+            hist = [
+                {"role": "user", "content": f"Open {app_name}."},
+                {"role": "assistant", "content": f"Opening {app_name}."},
+            ]
+            follow = apply_voice_noise(rng.choice(["close", "close it", "close this window", "close this app"]), rng)
+            rows.append(make_example(follow, "window_action", {"action": "close"}, history=hist, category="multiturn"))
+        elif kind == "open_to_close_named":
+            app_name = rng.choice(["Firefox", "Steam", "Spotify", "Discord", "Obsidian"])
+            hist = [
+                {"role": "user", "content": f"Open {app_name}."},
+                {"role": "assistant", "content": f"Opening {app_name}."},
+            ]
+            follow = apply_voice_noise(rng.choice([f"close {app_name}", f"quit {app_name}", f"kill {app_name}"]), rng)
+            rows.append(make_example(follow, "escalate", {"target": "agent"}, history=hist, category="multiturn"))
+        elif kind == "tool_to_ambient":
+            hist = rng.choice(PRIOR_TURNS_POOL)
+            follow = apply_voice_noise(rng.choice([
+                "uh okay", "no", "nope", "not bad fifty degrees out",
+                "oh cool I like that", "hold on a second", "never mind",
+                "why did it do that", "that's pretty neat",
+            ]), rng)
+            rows.append(make_example(follow, "escalate", {"target": "local"}, history=hist, category="multiturn"))
         elif kind == "local_follow":
             hist = [
-                {"role": "user", "content": "explain how LoRA works"},
+                {"role": "user", "content": "Explain how LoRA works."},
                 {"role": "assistant", "content": "LoRA freezes the base weights and trains small low-rank matrices."},
             ]
-            follow = rng.choice([
+            follow = apply_voice_noise(rng.choice([
                 "what rank should I use", "does it slow down inference after merging",
                 "can you give me an analogy", "how much VRAM does it save",
-            ])
+            ]), rng)
             rows.append(make_example(follow, "escalate", {"target": "local"}, history=hist, category="multiturn"))
         else:
             hist = [
-                {"role": "user", "content": "check git status in my portal repo"},
+                {"role": "user", "content": "Check git status in my portal repo."},
                 {"role": "assistant", "content": "Working tree is clean on main."},
             ]
-            follow = rng.choice([
+            follow = apply_voice_noise(rng.choice([
                 "great now pull the latest commits", "also check the open PRs",
                 "run the test suite too", "diff it against upstream",
-            ])
+            ]), rng)
             rows.append(make_example(follow, "escalate", {"target": "agent"}, history=hist, category="multiturn"))
 
     rng.shuffle(rows)
@@ -1107,6 +1332,147 @@ def build_eval(rng: random.Random) -> list[dict[str, Any]]:
     return rows
 
 
+def build_eval_hard() -> list[dict[str, Any]]:
+    """Real-world multi-turn, anti-sticky, and unsupported-action stress suite.
+
+    Strictly disjoint from train.jsonl (zero exact user-text overlap); targets
+    real failure modes observed during live handheld voice dogfooding.
+    """
+    rows: list[dict[str, Any]] = []
+
+    def add(
+        user_text: str,
+        tool_name: str,
+        tool_args: dict[str, Any],
+        *,
+        history: list[dict[str, str]] | None = None,
+        category: str,
+    ) -> None:
+        rows.append(make_example(user_text, tool_name, tool_args, history=history, category=category))
+
+    h_firefox = [{"role": "user", "content": "Open Firefox."}, {"role": "assistant", "content": "Opening Firefox."}]
+    h_steam = [{"role": "user", "content": "Open Steam."}, {"role": "assistant", "content": "Opening Steam."}]
+    h_term = [{"role": "user", "content": "Open a terminal."}, {"role": "assistant", "content": "Opening terminal."}]
+    h_url = [{"role": "user", "content": "Navigate to weather.com."}, {"role": "assistant", "content": "Opening weather.com."}]
+    h_hn = [{"role": "user", "content": "Show me Hacker News."}, {"role": "assistant", "content": "Opening news.ycombinator.com."}]
+    h_theme = [{"role": "user", "content": "Try rose pine."}, {"role": "assistant", "content": "Switching theme to Rose Pine."}]
+    h_vol_dn = [{"role": "user", "content": "Turn the volume down."}, {"role": "assistant", "content": "Turned volume down."}]
+    h_typed = [{"role": "user", "content": "Type hello."}, {"role": "assistant", "content": "Typed."}]
+    h_retry = [{"role": "user", "content": "Close it."}, {"role": "assistant", "content": "Sorry, could you say that again?"}]
+    h_closed = [{"role": "user", "content": "Close."}, {"role": "assistant", "content": "Closed the window."}]
+
+    # 1. Active window close WITH prior app/retry history -> window_action(close)
+    for text, hist in [
+        ("Close this focused window.", h_firefox),
+        ("Close it right now.", h_steam),
+        ("Shut this active window.", h_term),
+        ("Close the active window please.", h_retry),
+        ("Shut it down right here.", h_firefox),
+        ("Dismiss this window.", h_url),
+        ("Close this.", h_steam),
+        ("Close window.", h_retry),
+    ]:
+        add(text, "window_action", {"action": "close"}, history=hist, category="hard_close_active")
+
+    # 2. Named-app close/quit/kill (foreground or background) -> escalate(agent)
+    for text, hist in [
+        ("Close Blender.", None),
+        ("Quit Thunderbird.", None),
+        ("Kill VLC.", h_firefox),
+        ("Exit Audacity.", h_term),
+        ("Shut down Slack.", h_steam),
+        ("Close GIMP for me.", h_closed),
+        ("Terminate LibreOffice.", None),
+        ("Stop Kdenlive right now.", h_theme),
+    ]:
+        add(text, "escalate", {"target": "agent"}, history=hist, category="hard_close_named")
+
+    # 3. Anti-sticky tool transitions (different tool or reversal after history)
+    add("Give me a new wallpaper instead.", "set_theme", {"theme": "next_background"}, history=h_theme, category="hard_antisticky")
+    add("Switch the wallpaper.", "set_theme", {"theme": "next_background"}, history=h_theme, category="hard_antisticky")
+    add("Crank volume all the way to maximum.", "adjust_audio", {"action": "set", "value": 100}, history=h_vol_dn, category="hard_antisticky")
+    add("Put speaker volume at full blast.", "adjust_audio", {"action": "set", "value": 100}, history=h_vol_dn, category="hard_antisticky")
+    add("Put the sound at halfway.", "adjust_audio", {"action": "set", "value": 50}, history=h_vol_dn, category="hard_antisticky")
+    add("Open Bluetooth settings.", "open_panel", {"panel": "bluetooth"}, history=h_firefox, category="hard_antisticky")
+    add("Dim the display a bit.", "adjust_display", {"action": "down"}, history=h_theme, category="hard_antisticky")
+    add("Jump to workspace four.", "switch_workspace", {"target": "4"}, history=h_url, category="hard_antisticky")
+    add("How is my battery?", "desktop_action", {"action": "battery"}, history=h_steam, category="hard_antisticky")
+    add("Switch over to grubbox please.", "set_theme", {"theme": "gruvbox"}, history=h_firefox, category="hard_antisticky")
+    add("Put on matt black.", "set_theme", {"theme": "matte-black"}, history=h_theme, category="hard_antisticky")
+    add("Try lumen theme.", "set_theme", {"theme": "lumon"}, history=h_theme, category="hard_antisticky")
+
+    # 4. Anti-sticky ambient chatter / reactions / fragments after tool history -> escalate(local)
+    for text, hist in [
+        ("Pretty chilly outside today, forty eight degrees.", h_url),
+        ("Yeah okay got it.", h_url),
+        ("Whoa that color scheme looks slick.", h_theme),
+        ("Nope, forget it.", h_theme),
+        ("Wait a sec, I need to check on dinner.", h_closed),
+        ("We are seeing dropped frames around seventy two percent.", h_retry),
+        ("Hold on, let me grab a photo with my camera.", h_theme),
+        ("Oh funny, I said the word type and it typed everything.", h_typed),
+        ("Why did it dictate my whole comment like that?", h_typed),
+        ("That song is awesome.", h_closed),
+        ("Start.", None),
+        ("Open up.", None),
+        ("Three paragraphs.", None),
+        ("Never mind, skip it.", h_firefox),
+        ("No thanks.", h_theme),
+    ]:
+        add(text, "escalate", {"target": "local"}, history=hist, category="hard_ambient_meta")
+
+    # 5. Terminal command execution (incl. "type X and execute/press enter") -> escalate(agent)
+    for text, hist in [
+        ("Execute the uptime command.", h_term),
+        ("Type htop and execute it in the terminal.", h_term),
+        ("Enter the command free -h and hit enter.", h_term),
+        ("Run fastfetch inside that terminal window.", h_term),
+        ("Type ls -la then press enter.", None),
+        ("Execute ip addr in the open shell.", h_term),
+    ]:
+        add(text, "escalate", {"target": "agent"}, history=hist, category="hard_term_exec")
+
+    # 6. UI navigation, scrolling, selecting, pasting, deleting typed text -> escalate(agent)
+    for text, hist in [
+        ("Scroll down the page.", h_hn),
+        ("Scroll up a little.", h_hn),
+        ("Move down to highlight the synthwave station.", h_firefox),
+        ("Select the third link in the open window.", h_hn),
+        ("Erase the text you just typed.", h_typed),
+        ("Backspace what was just dictated.", h_typed),
+        ("Paste that summary into the open editor.", h_term),
+        ("Switch to the chillhop channel in the audio player.", h_closed),
+    ]:
+        add(text, "escalate", {"target": "agent"}, history=hist, category="hard_ui_nav")
+
+    # 7. Compound multi-step commands -> escalate(agent)
+    for text, hist in [
+        ("Open a text editor and draft a haiku about Linux.", None),
+        ("Launch a terminal and inspect the running containers.", None),
+        ("Play synthwave music in cliamp on the retro channel.", h_closed),
+        ("Open Chromium and log into my cloud dashboard.", None),
+        ("Change to Nord and also open my project notes.", None),
+    ]:
+        add(text, "escalate", {"target": "agent"}, history=hist, category="hard_compound")
+
+    # 8. Unsupported status queries & custom services/plugins -> escalate(agent)
+    for text, hist in [
+        ("What is my speaker volume set to right now?", h_vol_dn),
+        ("Check the current audio volume percentage.", h_vol_dn),
+        ("What brightness level is the screen at?", h_theme),
+        ("Which desktop theme is currently active?", h_theme),
+        ("Restart the Quickshell desktop bar.", None),
+        ("Reload the Hyprland compositor.", None),
+        ("Stop the local Ollama daemon.", None),
+        ("Open the handheld hardware plugin overlay.", None),
+        ("Launch the custom controller OSD settings.", None),
+        ("Check whether the speech proxy service is active.", None),
+    ]:
+        add(text, "escalate", {"target": "agent"}, history=hist, category="hard_status_service")
+
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent.parent / "data")
@@ -1116,22 +1482,37 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     train_rows = build_train(random.Random(args.seed))
     eval_rows = build_eval(random.Random(args.seed + 1))
+    eval_hard_rows = build_eval_hard()
 
-    # Guarantee zero exact user-text overlap between train and eval.
-    eval_texts = {r["messages"][-1]["content"].strip().lower() for r in eval_rows}
+    # Guarantee zero exact user-text overlap between train and BOTH eval suites.
+    eval_texts = {
+        r["messages"][-1]["content"].strip().lower().rstrip(".?!")
+        for r in (*eval_rows, *eval_hard_rows)
+    }
     before = len(train_rows)
-    train_rows = [r for r in train_rows if r["messages"][-1]["content"].strip().lower() not in eval_texts]
+    train_rows = [
+        r for r in train_rows
+        if r["messages"][-1]["content"].strip().lower().rstrip(".?!") not in eval_texts
+    ]
     dropped = before - len(train_rows)
 
-    for name, data in (("train.jsonl", train_rows), ("eval.jsonl", eval_rows)):
+    for name, data in (
+        ("train.jsonl", train_rows),
+        ("eval.jsonl", eval_rows),
+        ("eval_hard.jsonl", eval_hard_rows),
+    ):
         path = args.out_dir / name
         with path.open("w", encoding="utf-8") as f:
             for row in data:
                 f.write(json.dumps(row, ensure_ascii=True) + "\n")
 
-    print(f"Wrote {len(train_rows)} train examples (dropped {dropped} exact overlaps) and {len(eval_rows)} held-out eval examples.")
+    n_mt = sum(1 for r in train_rows if len(r["messages"]) > 2)
+    print(
+        f"Wrote {len(train_rows)} train examples ({n_mt} multi-turn, {100*n_mt/len(train_rows):.1f}%; "
+        f"dropped {dropped} overlaps), {len(eval_rows)} standard eval, and {len(eval_hard_rows)} hard stress eval examples."
+    )
     print("Train distribution:", dict(Counter(r["tool_name"] for r in train_rows).most_common()))
-    print("Eval distribution:", dict(Counter(r["tool_name"] for r in eval_rows).most_common()))
+    print("Eval-hard distribution:", dict(Counter(r["category"] for r in eval_hard_rows).most_common()))
     return 0
 
 

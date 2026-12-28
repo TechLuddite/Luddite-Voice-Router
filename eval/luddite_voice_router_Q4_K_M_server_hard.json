@@ -1,0 +1,137 @@
+{
+  "endpoint": "http://127.0.0.1:18578/v1",
+  "model": "router",
+  "total": 72,
+  "warmup_ms": 59.3,
+  "latency_ms": {
+    "p50": 54.8,
+    "mean": 55.5,
+    "p95": 67.7,
+    "min": 49.7,
+    "max": 70.3
+  },
+  "valid_schema_rate": 1.0,
+  "tool_name_accuracy": 0.9167,
+  "exact_accuracy": 0.9167,
+  "omavoice_e2e_pass_rate": 0.9028,
+  "false_positive_side_effect_count": 4,
+  "false_positive_side_effect_rate": 0.0769,
+  "mean_tool_prob": 0.9477,
+  "error_count": 6,
+  "errors": [
+    {
+      "category": "hard_close_active",
+      "user": "Close it right now.",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.7443,
+      "esc_alt": 0.7443
+    },
+    {
+      "category": "hard_close_active",
+      "user": "Shut it down right here.",
+      "gold": {
+        "name": "window_action",
+        "arguments": {
+          "action": "close"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.9976,
+      "esc_alt": 0.9977
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Never mind, skip it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9085,
+      "esc_alt": 0.0777
+    },
+    {
+      "category": "hard_ui_nav",
+      "user": "Paste that summary into the open editor.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "dictate_text",
+        "arguments": {
+          "text": "that summary into the open editor"
+        },
+        "error": null
+      },
+      "prob": 0.886,
+      "esc_alt": 0.1137
+    },
+    {
+      "category": "hard_compound",
+      "user": "Change to Nord and also open my project notes.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "open_app",
+        "arguments": {
+          "name": "Obsidian"
+        },
+        "error": null
+      },
+      "prob": 0.4808,
+      "esc_alt": 0.0631
+    },
+    {
+      "category": "hard_status_service",
+      "user": "Restart the Quickshell desktop bar.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "desktop_action",
+        "arguments": {
+          "action": "toggle_bar"
+        },
+        "error": null
+      },
+      "prob": 0.5987,
+      "esc_alt": 0.4006
+    }
+  ]
+}

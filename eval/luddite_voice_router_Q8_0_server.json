@@ -1,23 +1,23 @@
 {
-  "endpoint": "http://127.0.0.1:18577/v1",
+  "endpoint": "http://127.0.0.1:18578/v1",
   "model": "router",
   "total": 247,
-  "warmup_ms": 111.4,
+  "warmup_ms": 110.6,
   "latency_ms": {
-    "p50": 56.5,
-    "mean": 58.8,
-    "p95": 73.4,
-    "min": 52.9,
-    "max": 86.3
+    "p50": 56.8,
+    "mean": 59.3,
+    "p95": 73.8,
+    "min": 53.0,
+    "max": 85.2
   },
   "valid_schema_rate": 1.0,
-  "tool_name_accuracy": 0.9798,
-  "exact_accuracy": 0.9514,
-  "omavoice_e2e_pass_rate": 0.9433,
+  "tool_name_accuracy": 0.9717,
+  "exact_accuracy": 0.9636,
+  "omavoice_e2e_pass_rate": 0.9555,
   "false_positive_side_effect_count": 0,
   "false_positive_side_effect_rate": 0.0,
-  "mean_tool_prob": 0.9945,
-  "error_count": 12,
+  "mean_tool_prob": 0.9881,
+  "error_count": 9,
   "errors": [
     {
       "category": "media_control",
@@ -29,14 +29,14 @@
         }
       },
       "pred": {
-        "name": "media_control",
+        "name": "escalate",
         "arguments": {
-          "action": "next"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 0.9997,
-      "esc_alt": 0.0
+      "prob": 0.9999,
+      "esc_alt": 0.9999
     },
     {
       "category": "open_panel",
@@ -48,130 +48,33 @@
         }
       },
       "pred": {
-        "name": "see_screen",
+        "name": "escalate",
         "arguments": {
-          "question": "what did I just copy earlier"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 0.9894,
-      "esc_alt": 0.0
-    },
-    {
-      "category": "dictate_text",
-      "user": "please dictate into the active field grabbing tacos on the way back",
-      "gold": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "grabbing tacos on the way back"
-        }
-      },
-      "pred": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "tacos on the way back"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "esc_alt": 0.0
-    },
-    {
-      "category": "web_search",
-      "user": "find youtube videos on synthesizer ambient jam",
-      "gold": {
-        "name": "web_search",
-        "arguments": {
-          "query": "synthesizer ambient jam",
-          "engine": "youtube"
-        }
-      },
-      "pred": {
-        "name": "web_search",
-        "arguments": {
-          "query": "synthizer ambient jam",
-          "engine": "youtube"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "esc_alt": 0.0
-    },
-    {
-      "category": "dictate_text",
-      "user": "please dictate into the active field all unit tests are green",
-      "gold": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "all unit tests are green"
-        }
-      },
-      "pred": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "unit tests are green"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "esc_alt": 0.0
-    },
-    {
-      "category": "open_panel",
-      "user": "let me see my copy history",
-      "gold": {
-        "name": "open_panel",
-        "arguments": {
-          "panel": "clipboard"
-        }
-      },
-      "pred": {
-        "name": "see_screen",
-        "arguments": {
-          "question": "see my copy history"
-        },
-        "error": null
-      },
-      "prob": 0.972,
-      "esc_alt": 0.0004
+      "prob": 0.5641,
+      "esc_alt": 0.5641
     },
     {
       "category": "quick_reply",
-      "user": "what's 33 plus 17",
+      "user": "what is 96 divided by 8",
       "gold": {
         "name": "quick_reply",
         "arguments": {
-          "text": "50."
+          "text": "12."
         }
       },
       "pred": {
         "name": "quick_reply",
         "arguments": {
-          "text": "55."
+          "text": "8."
         },
         "error": null
       },
-      "prob": 0.9997,
-      "esc_alt": 0.0
-    },
-    {
-      "category": "adjust_audio",
-      "user": "cut the audio",
-      "gold": {
-        "name": "adjust_audio",
-        "arguments": {
-          "action": "mute"
-        }
-      },
-      "pred": {
-        "name": "adjust_audio",
-        "arguments": {
-          "action": "down"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "esc_alt": 0.0
+      "prob": 0.9998,
+      "esc_alt": 0.0001
     },
     {
       "category": "adjust_audio",
@@ -189,65 +92,103 @@
         },
         "error": null
       },
-      "prob": 0.9691,
-      "esc_alt": 0.0
+      "prob": 0.9995,
+      "esc_alt": 0.0001
     },
     {
-      "category": "open_panel",
-      "user": "bring up the application grid",
+      "category": "open_app",
+      "user": "kick off libreoffice",
       "gold": {
-        "name": "open_panel",
+        "name": "open_app",
         "arguments": {
-          "panel": "apps"
+          "name": "LibreOffice"
         }
       },
       "pred": {
         "name": "open_app",
         "arguments": {
-          "name": "Grid"
+          "name": "Open Office"
         },
         "error": null
       },
-      "prob": 0.5921,
-      "esc_alt": 0.0
+      "prob": 0.9495,
+      "esc_alt": 0.0489
     },
     {
-      "category": "open_panel",
-      "user": "bring up restart and power options",
+      "category": "adjust_audio",
+      "user": "kill the sound right now",
       "gold": {
-        "name": "open_panel",
+        "name": "adjust_audio",
         "arguments": {
-          "panel": "power"
+          "action": "mute"
         }
       },
       "pred": {
-        "name": "open_app",
+        "name": "escalate",
         "arguments": {
-          "name": "Restart"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 0.9984,
-      "esc_alt": 0.0
+      "prob": 0.9954,
+      "esc_alt": 0.9954
+    },
+    {
+      "category": "open_app",
+      "user": "kick off VLC",
+      "gold": {
+        "name": "open_app",
+        "arguments": {
+          "name": "VLC"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.8843,
+      "esc_alt": 0.8843
+    },
+    {
+      "category": "media_control",
+      "user": "pass on this song",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.6921,
+      "esc_alt": 0.6921
     },
     {
       "category": "desktop_action",
-      "user": "stop popping up notifications",
+      "user": "sample a pixel color from the screen",
       "gold": {
         "name": "desktop_action",
         "arguments": {
-          "action": "toggle_dnd"
+          "action": "color_picker"
         }
       },
       "pred": {
-        "name": "desktop_action",
+        "name": "escalate",
         "arguments": {
-          "action": "clear_notifications"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 1.0,
-      "esc_alt": 0.0
+      "prob": 0.5029,
+      "esc_alt": 0.5029
     }
   ]
 }

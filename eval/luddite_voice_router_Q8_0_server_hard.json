@@ -1,0 +1,80 @@
+{
+  "endpoint": "http://127.0.0.1:18578/v1",
+  "model": "router",
+  "total": 72,
+  "warmup_ms": 61.4,
+  "latency_ms": {
+    "p50": 55.4,
+    "mean": 57.5,
+    "p95": 70.3,
+    "min": 49.5,
+    "max": 113.6
+  },
+  "valid_schema_rate": 1.0,
+  "tool_name_accuracy": 0.9583,
+  "exact_accuracy": 0.9583,
+  "omavoice_e2e_pass_rate": 0.9583,
+  "false_positive_side_effect_count": 2,
+  "false_positive_side_effect_rate": 0.0385,
+  "mean_tool_prob": 0.9796,
+  "error_count": 3,
+  "errors": [
+    {
+      "category": "hard_ambient_meta",
+      "user": "Wait a sec, I need to check on dinner.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "quick_reply",
+        "arguments": {
+          "text": "I can hear you clearly."
+        },
+        "error": null
+      },
+      "prob": 0.7733,
+      "esc_alt": 0.1636
+    },
+    {
+      "category": "hard_ambient_meta",
+      "user": "Never mind, skip it.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "local"
+        }
+      },
+      "pred": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        },
+        "error": null
+      },
+      "prob": 0.9912,
+      "esc_alt": 0.0086
+    },
+    {
+      "category": "hard_compound",
+      "user": "Change to Nord and also open my project notes.",
+      "gold": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        }
+      },
+      "pred": {
+        "name": "set_theme",
+        "arguments": {
+          "theme": "nord"
+        },
+        "error": null
+      },
+      "prob": 0.6849,
+      "esc_alt": 0.1157
+    }
+  ]
+}

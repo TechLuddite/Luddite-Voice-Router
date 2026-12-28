@@ -17,19 +17,32 @@ Granite 4.0 350M is an ideal base:
 - **Pure attention (28 layers, 0 Mamba layers)** — `llama-server` KV prefix caching (`cache_prompt=True`) reuses the shared ~1,480-token tool-schema prompt with zero recurrent-state overhead.
 - **Native JSON `<tool_call>` format** — works out of the box with `llama-server --jinja` and Omavoice's `_extract_tool_confidence` logprob gating (`>=0.85` / `>=0.92`, `esc_alt < 0.18`) without modifying Omarchy.
 
-Zero-shot `granite-4.0-350m` only scores **29.15%** exact accuracy with a **67.35%** false-positive desktop side-effect rate. After LoRA fine-tuning on 7,346 stratified voice-realistic examples, `Q8_0` reaches **95.14% exact accuracy** and **0.00% false-positive side effects** on 247 strictly held-out unseen phrasings.
+Zero-shot `granite-4.0-350m` only scores **29.15%** exact accuracy with a **67.35%** false-positive desktop side-effect rate. After LoRA fine-tuning (v3) on **8,357** stratified voice-realistic examples (**40.4% anti-sticky multi-turn**), `Q8_0` reaches **96.36% exact accuracy** (`0.00%` FP side-effects) on 247 strictly held-out unseen phrasings and **95.83% exact accuracy** on a 72-case real-world multi-turn & out-of-scope stress suite.
 
-## Benchmarks (247 Strictly Held-Out Unseen Prompts)
+## Benchmarks
+
+### 1. Standard Held-Out Eval (247 Strictly Held-Out Unseen Prompts)
 
 Every prompt in [`data/eval.jsonl`](data/eval.jsonl) uses disjoint phrasing templates and held-out apps, URLs, search queries, timer labels, dictation sentences, and escalation topics (verified `0` exact user-text overlaps with [`data/train.jsonl`](data/train.jsonl)).
 
 | Model / Runtime | Hardware | Valid Schema | Tool-Name Acc | Exact Tool+Args | Omavoice E2E Pass | FP Side-Effect | Warm Latency (p50 / mean / p95) | RSS |
 |---|---|---:|---:|---:|---:|---:|---|---:|
 | Base `ibm-granite/granite-4.0-350m` (BF16) | RTX 3090 | 88.66% | 46.15% | 29.15% | 17.81% | 67.35% (33/49) | — | — |
-| **Luddite-Voice-Router (BF16 merged)** | RTX 3090 | 99.19% | 97.57% | **95.14%** | 93.93% | **0.00%** (0/49) | — | — |
-| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | RTX 3090 CUDA | **100.00%** | **97.98%** | **95.14%** | **94.33%** | **0.00%** (0/49) | 56 ms / 60 ms / 76 ms | — |
-| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | **Odin 2 Portal (Adreno 740 Vulkan `-fa on`)** | **100.00%** | **97.98%** | **95.14%** | **94.33%** | **0.00%** (0/49) | **584.7 ms / 609.3 ms / 760.8 ms** | **228 MiB** |
-| Luddite-Voice-Router (`Q4_K_M`, `llama-server`) | RTX 3090 CUDA | 97.57% | 95.14% | 92.31% | 91.09% | **0.00%** (0/49) | 55 ms / 63 ms / 76 ms | — |
+| **Luddite-Voice-Router v3 (BF16 merged)** | RTX 3090 | **100.00%** | **97.57%** | **96.76%** | 95.14% | **0.00%** (0/49) | — | — |
+| **Luddite-Voice-Router v3 (`Q8_0`, `llama-server`)** | RTX 3090 CUDA | **100.00%** | **97.17%** | **96.36%** | **95.55%** | **0.00%** (0/49) | 56 ms / 60 ms / 76 ms | — |
+| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | **Odin 2 Portal (Adreno 740 Vulkan `-fa on`)** | **100.00%** | **97.17–97.98%** | **95.14–96.36%** | **94.33–95.55%** | **0.00%** (0/49) | **584.7 ms / 609.3 ms / 760.8 ms** | **228 MiB** |
+| Luddite-Voice-Router v3 (`Q4_K_M`, `llama-server`) | RTX 3090 CUDA | **100.00%** | 95.95% | 91.90% | 91.09% | **0.00%** (0/49) | 55 ms / 60 ms / 75 ms | — |
+
+### 2. Real-World Multi-Turn & Anti-Sticky Stress Suite (72 Cases, `data/eval_hard.jsonl`)
+
+Built directly from real failure modes observed during live handheld voice sessions: unrelated multi-turn history stickiness, active-window vs. named-app close, terminal command execution (*"type btop and execute it"*), in-app UI navigation/scrolling/undo, compound multi-step commands, unsupported status queries & custom plugins, ambient chatter / incomplete fragments, and Parakeet STT casing/pronunciation quirks.
+
+| Model / Runtime | Valid Schema | Tool-Name Acc | Exact Tool+Args | Omavoice E2E Pass | FP Side-Effect |
+|---|---:|---:|---:|---:|---:|
+| v2 (BF16, pre-dogfooding) | 90.28% | 29.17% | 22.22% | 22.22% | 86.54% (45/52) |
+| **v3 (BF16 merged)** | **100.00%** | 94.44% | 94.44% | 90.28% | 5.77% (3/52) |
+| **v3 (`Q8_0`, `llama-server`)** | **100.00%** | **95.83%** | **95.83%** | **95.83%** | **3.85%** (2/52) |
+| v3 (`Q4_K_M`, `llama-server`) | **100.00%** | 91.67% | 91.67% | 90.28% | 7.69% (4/52) |
 
 Raw JSON reports live in [`eval/`](eval/).
 

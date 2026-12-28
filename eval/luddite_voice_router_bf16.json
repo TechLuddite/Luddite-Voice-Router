@@ -2,20 +2,20 @@
   "model_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/artifacts/merged-bf16",
   "eval_path": "/home/techluddite/Scratchpad/gemini/luddite-voice-router/data/eval.jsonl",
   "total": 247,
-  "elapsed_sec": 19.05,
-  "valid_schema_rate": 0.9919,
+  "elapsed_sec": 18.52,
+  "valid_schema_rate": 1.0,
   "tool_name_accuracy": 0.9757,
-  "exact_accuracy": 0.9514,
+  "exact_accuracy": 0.9676,
   "false_positive_side_effect_count": 0,
   "false_positive_side_effect_rate": 0.0,
   "non_action_total": 49,
-  "mean_tool_prob_all": 0.9937,
-  "mean_tool_prob_correct": 0.9956,
-  "omavoice_confidence_pass_rate": 0.9393,
+  "mean_tool_prob_all": 0.9893,
+  "mean_tool_prob_correct": 0.9929,
+  "omavoice_confidence_pass_rate": 0.9514,
   "per_category": {
     "adjust_audio": {
       "total": 16,
-      "tool_acc": 0.9375,
+      "tool_acc": 0.875,
       "exact_acc": 0.875
     },
     "adjust_display": {
@@ -26,12 +26,12 @@
     "desktop_action": {
       "total": 40,
       "tool_acc": 1.0,
-      "exact_acc": 0.975
+      "exact_acc": 1.0
     },
     "dictate_text": {
       "total": 6,
       "tool_acc": 1.0,
-      "exact_acc": 0.8333
+      "exact_acc": 1.0
     },
     "escalate_agent": {
       "total": 15,
@@ -45,7 +45,7 @@
     },
     "media_control": {
       "total": 12,
-      "tool_acc": 0.9167,
+      "tool_acc": 0.8333,
       "exact_acc": 0.8333
     },
     "multiturn": {
@@ -55,13 +55,13 @@
     },
     "open_app": {
       "total": 15,
-      "tool_acc": 1.0,
-      "exact_acc": 1.0
+      "tool_acc": 0.9333,
+      "exact_acc": 0.8667
     },
     "open_panel": {
       "total": 33,
-      "tool_acc": 0.8788,
-      "exact_acc": 0.8788
+      "tool_acc": 0.9697,
+      "exact_acc": 0.9697
     },
     "open_url": {
       "total": 8,
@@ -96,7 +96,7 @@
     "web_search": {
       "total": 8,
       "tool_acc": 1.0,
-      "exact_acc": 0.875
+      "exact_acc": 1.0
     },
     "window_action": {
       "total": 25,
@@ -104,27 +104,8 @@
       "exact_acc": 1.0
     }
   },
-  "error_count": 12,
+  "error_count": 8,
   "errors": [
-    {
-      "category": "media_control",
-      "user": "toggle playback",
-      "gold": {
-        "name": "media_control",
-        "arguments": {
-          "action": "play_pause"
-        }
-      },
-      "pred": {
-        "name": "media_control",
-        "arguments": {
-          "action": "toggle_play_pause"
-        },
-        "error": "schema error: media_control.action='toggle_play_pause' not in ['play_pause', 'next', 'previous', 'stop', 'status']"
-      },
-      "prob": 0.9999,
-      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"toggle_play_pause\"}}\n</tool_call>"
-    },
     {
       "category": "media_control",
       "user": "hold the music for a sec",
@@ -135,14 +116,14 @@
         }
       },
       "pred": {
-        "name": "media_control",
+        "name": "escalate",
         "arguments": {
-          "action": "next"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 0.9997,
-      "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"next\"}}\n</tool_call>"
+      "prob": 0.9999,
+      "raw": "<tool_call>\n{\"name\": \"escalate\", \"arguments\": {\"target\": \"agent\"}}\n</tool_call>"
     },
     {
       "category": "open_panel",
@@ -154,111 +135,33 @@
         }
       },
       "pred": {
-        "name": "see_screen",
+        "name": "escalate",
         "arguments": {
-          "question": "what did I just copy earlier"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 0.9673,
-      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"what did I just copy earlier\"}}\n</tool_call>"
-    },
-    {
-      "category": "dictate_text",
-      "user": "please dictate into the active field grabbing tacos on the way back",
-      "gold": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "grabbing tacos on the way back"
-        }
-      },
-      "pred": {
-        "name": "dictate_text",
-        "arguments": {
-          "text": "tacos on the way back"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "raw": "<tool_call>\n{\"name\": \"dictate_text\", \"arguments\": {\"text\": \"tacos on the way back\"}}\n</tool_call>"
-    },
-    {
-      "category": "web_search",
-      "user": "find youtube videos on synthesizer ambient jam",
-      "gold": {
-        "name": "web_search",
-        "arguments": {
-          "query": "synthesizer ambient jam",
-          "engine": "youtube"
-        }
-      },
-      "pred": {
-        "name": "web_search",
-        "arguments": {
-          "query": "synthizer ambient jam",
-          "engine": "youtube"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"synthizer ambient jam\", \"engine\": \"youtube\"}}\n</tool_call>"
-    },
-    {
-      "category": "open_panel",
-      "user": "let me see my copy history",
-      "gold": {
-        "name": "open_panel",
-        "arguments": {
-          "panel": "clipboard"
-        }
-      },
-      "pred": {
-        "name": "see_screen",
-        "arguments": {
-          "question": "see my copy history"
-        },
-        "error": null
-      },
-      "prob": 0.9737,
-      "raw": "<tool_call>\n{\"name\": \"see_screen\", \"arguments\": {\"question\": \"see my copy history\"}}\n</tool_call>"
+      "prob": 0.521,
+      "raw": "<tool_call>\n{\"name\": \"escalate\", \"arguments\": {\"target\": \"agent\"}}\n</tool_call>"
     },
     {
       "category": "quick_reply",
-      "user": "what's 33 plus 17",
+      "user": "what is 96 divided by 8",
       "gold": {
         "name": "quick_reply",
         "arguments": {
-          "text": "50."
+          "text": "12."
         }
       },
       "pred": {
         "name": "quick_reply",
         "arguments": {
-          "text": "55."
+          "text": "8."
         },
         "error": null
       },
-      "prob": 0.9995,
-      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"55.\"}}\n</tool_call>"
-    },
-    {
-      "category": "adjust_audio",
-      "user": "cut the audio",
-      "gold": {
-        "name": "adjust_audio",
-        "arguments": {
-          "action": "mute"
-        }
-      },
-      "pred": {
-        "name": "adjust_audio",
-        "arguments": {
-          "action": "down"
-        },
-        "error": null
-      },
-      "prob": 1.0,
-      "raw": "<tool_call>\n{\"name\": \"adjust_audio\", \"arguments\": {\"action\": \"down\"}}\n</tool_call>"
+      "prob": 0.9998,
+      "raw": "<tool_call>\n{\"name\": \"quick_reply\", \"arguments\": {\"text\": \"8.\"}}\n</tool_call>"
     },
     {
       "category": "adjust_audio",
@@ -276,65 +179,84 @@
         },
         "error": null
       },
-      "prob": 0.9603,
+      "prob": 0.9994,
       "raw": "<tool_call>\n{\"name\": \"media_control\", \"arguments\": {\"action\": \"play_pause\"}}\n</tool_call>"
     },
     {
-      "category": "open_panel",
-      "user": "bring up the application grid",
+      "category": "open_app",
+      "user": "kick off libreoffice",
       "gold": {
-        "name": "open_panel",
+        "name": "open_app",
         "arguments": {
-          "panel": "apps"
-        }
-      },
-      "pred": {
-        "name": "open_app_grid",
-        "arguments": {
-          "name": "Grid"
-        },
-        "error": "schema error: Unknown tool 'open_app_grid'"
-      },
-      "prob": 0.5882,
-      "raw": "<tool_call>\n{\"name\": \"open_app_grid\", \"arguments\": {\"name\": \"Grid\"}}\n</tool_call>"
-    },
-    {
-      "category": "open_panel",
-      "user": "bring up restart and power options",
-      "gold": {
-        "name": "open_panel",
-        "arguments": {
-          "panel": "power"
+          "name": "LibreOffice"
         }
       },
       "pred": {
         "name": "open_app",
         "arguments": {
-          "name": "Restart"
+          "name": "Open Office"
         },
         "error": null
       },
-      "prob": 0.9984,
-      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Restart\"}}\n</tool_call>"
+      "prob": 0.9693,
+      "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"name\": \"Open Office\"}}\n</tool_call>"
     },
     {
-      "category": "desktop_action",
-      "user": "stop popping up notifications",
+      "category": "adjust_audio",
+      "user": "kill the sound right now",
       "gold": {
-        "name": "desktop_action",
+        "name": "adjust_audio",
         "arguments": {
-          "action": "toggle_dnd"
+          "action": "mute"
         }
       },
       "pred": {
-        "name": "desktop_action",
+        "name": "escalate",
         "arguments": {
-          "action": "clear_notifications"
+          "target": "agent"
         },
         "error": null
       },
-      "prob": 1.0,
-      "raw": "<tool_call>\n{\"name\": \"desktop_action\", \"arguments\": {\"action\": \"clear_notifications\"}}\n</tool_call>"
+      "prob": 0.9985,
+      "raw": "<tool_call>\n{\"name\": \"escalate\", \"arguments\": {\"target\": \"agent\"}}\n</tool_call>"
+    },
+    {
+      "category": "open_app",
+      "user": "kick off VLC",
+      "gold": {
+        "name": "open_app",
+        "arguments": {
+          "name": "VLC"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.8172,
+      "raw": "<tool_call>\n{\"name\": \"escalate\", \"arguments\": {\"target\": \"agent\"}}\n</tool_call>"
+    },
+    {
+      "category": "media_control",
+      "user": "pass on this song",
+      "gold": {
+        "name": "media_control",
+        "arguments": {
+          "action": "next"
+        }
+      },
+      "pred": {
+        "name": "escalate",
+        "arguments": {
+          "target": "agent"
+        },
+        "error": null
+      },
+      "prob": 0.7459,
+      "raw": "<tool_call>\n{\"name\": \"escalate\", \"arguments\": {\"target\": \"agent\"}}\n</tool_call>"
     }
   ]
 }

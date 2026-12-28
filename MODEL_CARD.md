@@ -35,31 +35,43 @@ A compact, US-origin, Apache-2.0 fine-tuned **Omarchy Voice (`omavoice`) Tier-1 
 | `gguf/luddite-voice-router-granite-350m-Q4_K_M.gguf` | Compact 4-bit K-quant GGUF | 227 MB |
 | `gguf/luddite-voice-router-granite-350m-Q4_0.gguf` | Ultra-compact Q4_0 GGUF | 218 MB |
 | `gguf/luddite-voice-router-granite-350m-f16.gguf` | Unquantized FP16 GGUF for custom requantization | 676 MB |
-| `data/{train,eval}.jsonl` | Synthetic voice-routing dataset (`7,346` train / `247` strictly held-out unseen eval, `0` exact overlap) | ~7.4 MB |
+| `data/{train,eval,eval_hard}.jsonl` | Synthetic voice-routing dataset (`8,357` train [40.4% anti-sticky multi-turn] / `247` held-out standard eval / `72` hard real-world stress eval, `0` exact overlap) | ~8.8 MB |
 | `eval/*.json` | Full per-example benchmark outputs across RTX 3090 and AYN Odin 2 Portal | — |
 
-## Evaluation Results (247 Strictly Held-Out Unseen Prompts)
+## Evaluation Results
+
+### 1. Standard Held-Out Eval (247 Strictly Held-Out Unseen Prompts)
 
 Evaluated with Omarchy's exact 15-tool `ROUTER_TOOLS` schema (`tool_choice="required"`, `temperature=0.0`, `logprobs=True`, `cache_prompt=True`), using disjoint phrasing templates and held-out apps, URLs, search queries, timer labels, dictation sentences, and escalation topics.
 
 | Model / Runtime | Hardware | Valid Schema | Tool-Name Acc | Exact Tool+Args | Omavoice E2E Pass | FP Side-Effect | Warm Latency (p50 / mean / p95) | RSS |
 |---|---|---:|---:|---:|---:|---:|---|---:|
 | Base `ibm-granite/granite-4.0-350m` (BF16) | RTX 3090 | 88.66% | 46.15% | 29.15% | 17.81% | 67.35% (33/49) | — | — |
-| **Luddite-Voice-Router (BF16 merged)** | RTX 3090 | 99.19% | 97.57% | **95.14%** | 93.93% | **0.00%** (0/49) | — | — |
-| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | RTX 3090 CUDA | **100.00%** | **97.98%** | **95.14%** | **94.33%** | **0.00%** (0/49) | 56 ms / 60 ms / 76 ms | — |
-| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | **Odin 2 Portal (Adreno 740 Vulkan `-fa on`)** | **100.00%** | **97.98%** | **95.14%** | **94.33%** | **0.00%** (0/49) | **584.7 ms / 609.3 ms / 760.8 ms** | **228 MiB** |
-| Luddite-Voice-Router (`Q4_K_M`, `llama-server`) | RTX 3090 CUDA | 97.57% | 95.14% | 92.31% | 91.09% | **0.00%** (0/49) | 55 ms / 63 ms / 76 ms | — |
+| **Luddite-Voice-Router v3 (BF16 merged)** | RTX 3090 | **100.00%** | **97.57%** | **96.76%** | 95.14% | **0.00%** (0/49) | — | — |
+| **Luddite-Voice-Router v3 (`Q8_0`, `llama-server`)** | RTX 3090 CUDA | **100.00%** | **97.17%** | **96.36%** | **95.55%** | **0.00%** (0/49) | 56 ms / 60 ms / 76 ms | — |
+| **Luddite-Voice-Router (`Q8_0`, `llama-server`)** | **Odin 2 Portal (Adreno 740 Vulkan `-fa on`)** | **100.00%** | **97.17–97.98%** | **95.14–96.36%** | **94.33–95.55%** | **0.00%** (0/49) | **584.7 ms / 609.3 ms / 760.8 ms** | **228 MiB** |
+| Luddite-Voice-Router v3 (`Q4_K_M`, `llama-server`) | RTX 3090 CUDA | **100.00%** | 95.95% | 91.90% | 91.09% | **0.00%** (0/49) | 55 ms / 60 ms / 75 ms | — |
 
-- **100.0% exact accuracy** on `set_theme`, `set_theme_bg`, `open_app`, `open_url`, `adjust_display`, `window_action`, `switch_workspace`, `see_screen`, `escalate(agent)`, `escalate(local)`, and `multiturn`.
-- **0.00% false-positive side-effect rate (0/49)** across general-knowledge questions, coding requests, and hard negatives containing desktop keywords (*"what is the main theme of Frankenstein"*, *"how do you compute the volume of a sphere"*).
+### 2. Real-World Multi-Turn & Anti-Sticky Stress Suite (72 Cases, `data/eval_hard.jsonl`)
 
-## Training Details
+| Model / Runtime | Valid Schema | Tool-Name Acc | Exact Tool+Args | Omavoice E2E Pass | FP Side-Effect |
+|---|---:|---:|---:|---:|---:|
+| v2 (BF16, pre-dogfooding) | 90.28% | 29.17% | 22.22% | 22.22% | 86.54% (45/52) |
+| **v3 (BF16 merged)** | **100.00%** | 94.44% | 94.44% | 90.28% | 5.77% (3/52) |
+| **v3 (`Q8_0`, `llama-server`)** | **100.00%** | **95.83%** | **95.83%** | **95.83%** | **3.85%** (2/52) |
+| v3 (`Q4_K_M`, `llama-server`) | **100.00%** | 91.67% | 91.67% | 90.28% | 7.69% (4/52) |
+
+- **100.0% exact accuracy** on `desktop_action`, `dictate_text`, `web_search`, `window_action`, `set_theme`, `set_theme_bg`, `open_url`, `adjust_display`, `switch_workspace`, `see_screen`, `escalate(agent)`, `escalate(local)`, and `multiturn` (BF16 standard eval).
+- **0.00% false-positive side-effect rate (0/49)** on standard eval, and **3.85% (2/52)** on the adversarial anti-sticky multi-turn stress suite (down from 86.54% in v2).
+
+## Training Details (v3)
 
 - **Base model:** `ibm-granite/granite-4.0-350m`
 - **Method:** LoRA (`r=32`, `lora_alpha=64`, `lora_dropout=0.05`) on `q_proj`, `k_proj`, `v_proj`, `o_proj`, `input_linear`, `output_linear` (`13.3M` trainable params / `3.64%`)
+- **Dataset:** 8,357 synthetic voice-realistic examples (**40.4% multi-turn** with unrelated prior turns to prevent history stickiness, plus realistic Parakeet STT Sentence-casing/punctuation and out-of-scope escalation coverage)
 - **Loss masking:** Assistant-only cross-entropy over the exact `<tool_call>\n{...}\n</tool_call><|end_of_text|>` completion span (`logits / 4` matching Granite 4.0 `logits_scaling`)
-- **Schedule:** 1.5 epochs (`345` optimizer steps, effective batch size 32, cosine LR `2e-4`, 30 warmup steps, BF16, 22 minutes on 1x RTX 3090)
-- **Best held-out `eval_loss`:** `0.01455`
+- **Schedule:** 1.5 epochs (`393` optimizer steps, effective batch size 32, cosine LR `2e-4`, 30 warmup steps, BF16, 25 minutes on 1x RTX 3090)
+- **Best held-out `eval_loss`:** `0.01502`
 
 ## Usage (`llama-server` + Omavoice)
 
