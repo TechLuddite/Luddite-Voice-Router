@@ -6,7 +6,7 @@ Designed for sub-second, low-memory local desktop command routing on handhelds a
 
 - **Hugging Face Weights (BF16, LoRA Adapter, GGUF `Q8_0`/`Q4_K_M`/`Q4_0`/`F16`):** [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M)
 - **Base Model:** [`ibm-granite/granite-4.0-350m`](https://huggingface.co/ibm-granite/granite-4.0-350m) (IBM, Apache 2.0)
-- **License:** Apache 2.0
+- **License:** **MIT** (code, dataset generator, synthetic data & eval harness in this repo) · **Apache 2.0** (merged model weights on Hugging Face, inherited from IBM Granite 4.0)
 
 ## Why This Model?
 

@@ -21,9 +21,9 @@ tags:
 
 A compact, US-origin, Apache-2.0 fine-tuned **Omarchy Voice (`omavoice`) Tier-1 desktop action router** trained via LoRA on [`ibm-granite/granite-4.0-350m`](https://huggingface.co/ibm-granite/granite-4.0-350m) (352M parameters, 28 pure-attention layers, zero Mamba layers).
 
-- **Source Code, Dataset Generator & Eval Harness:** [`TechLuddite/Luddite-Voice-Router`](https://github.com/TechLuddite/Luddite-Voice-Router)
-- **Base Model:** [`ibm-granite/granite-4.0-350m`](https://huggingface.co/ibm-granite/granite-4.0-350m) (IBM Corp., Apache 2.0)
-- **License:** Apache 2.0
+- **Source Code, Dataset Generator & Eval Harness:** [`TechLuddite/Luddite-Voice-Router`](https://github.com/TechLuddite/Luddite-Voice-Router) (**MIT License**)
+- **Base Model:** [`ibm-granite/granite-4.0-350m`](https://huggingface.co/ibm-granite/granite-4.0-350m) (IBM Corp., **Apache 2.0**)
+- **License:** **Apache 2.0** for merged model weights (`model.safetensors`, GGUFs — inherited from IBM Granite 4.0); **MIT** for original code, dataset, and evaluation harness
 
 ## Included Artifacts
 
